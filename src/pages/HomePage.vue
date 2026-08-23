@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { site, release } from "../data/site";
+import { site, release, linuxRelease } from "../data/site";
 import { faq } from "../data/faq";
 import YardMock from "../components/YardMock.vue";
 import DownloadButton from "../components/DownloadButton.vue";
@@ -14,7 +14,7 @@ import ShortcutTable from "../components/ShortcutTable.vue";
   <section class="relative overflow-hidden">
     <div class="dot-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-5xl px-6 pb-16 pt-20 sm:pt-28">
-      <p class="eyebrow fade-up">macOS · beta {{ release.version }}</p>
+      <p class="eyebrow fade-up">macOS and Linux · beta {{ release.version }}</p>
       <h1 class="fade-up mt-5 text-4xl leading-[1.1] sm:text-6xl">
         Run your whole agent<br class="hidden sm:block" />
         fleet in one window.
@@ -23,14 +23,17 @@ import ShortcutTable from "../components/ShortcutTable.vue";
         {{ site.description }}
       </p>
       <div class="fade-up mt-9 flex flex-wrap items-center gap-3">
-        <DownloadButton />
+        <DownloadButton platform="macos" />
+        <DownloadButton platform="linux" variant="secondary" />
         <a
           :href="site.github"
           class="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm text-text transition-colors hover:bg-hover"
           >View source</a
         >
       </div>
-      <p class="mt-4 text-xs text-muted">{{ release.requirements }} · free and MIT licensed</p>
+      <p class="mt-4 text-xs text-muted">
+        {{ release.requirements }} · {{ linuxRelease.requirements }} · free and MIT licensed
+      </p>
 
       <div class="mt-14 sm:mt-20">
         <YardMock />
@@ -109,22 +112,21 @@ import ShortcutTable from "../components/ShortcutTable.vue";
         Layouts, sessions and theming work day to day. It is still a beta, so expect sharp edges.
       </p>
 
-      <div class="mt-8">
-        <DownloadButton />
+      <div class="mt-8 flex flex-wrap gap-3">
+        <DownloadButton platform="macos" />
+        <DownloadButton platform="linux" variant="secondary" />
       </div>
 
       <dl class="mt-8 space-y-2.5 font-mono text-xs text-muted">
         <div class="flex gap-3">
-          <dt class="w-20 flex-none">File</dt>
-          <dd class="min-w-0 break-all text-subtle">{{ release.file }}</dd>
+          <dt class="w-20 flex-none">macOS</dt>
+          <dd class="min-w-0 break-all text-subtle">{{ release.file }} · {{ release.requirements }}</dd>
         </div>
         <div class="flex gap-3">
-          <dt class="w-20 flex-none">Size</dt>
-          <dd class="text-subtle">{{ release.size }}</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="w-20 flex-none">Requires</dt>
-          <dd class="text-subtle">{{ release.requirements }}</dd>
+          <dt class="w-20 flex-none">Linux</dt>
+          <dd class="min-w-0 break-all text-subtle">
+            {{ linuxRelease.file }} · {{ linuxRelease.requirements }}
+          </dd>
         </div>
         <div class="flex gap-3">
           <dt class="w-20 flex-none">SHA-256</dt>
@@ -133,11 +135,12 @@ import ShortcutTable from "../components/ShortcutTable.vue";
       </dl>
 
       <div class="mt-8 rounded-lg border border-line-soft bg-bg p-5">
-        <h3 class="text-sm">First launch will show a warning</h3>
+        <h3 class="text-sm">macOS first launch will show a warning</h3>
         <p class="mt-2 text-sm leading-relaxed text-subtle">
-          This build is code-signed but not yet notarized by Apple, so macOS asks before opening it.
+          The macOS build is code-signed but not yet notarized by Apple, so macOS asks before opening it.
           Drag Yard to Applications, then right-click it and choose <strong>Open</strong>, and
-          confirm once. You only do this the first time. Notarization is next on the list.
+          confirm once. You only do this the first time. Linux installs from a .deb or from source
+          with <code>./scripts/install-and-launch.sh</code>.
         </p>
       </div>
     </div>

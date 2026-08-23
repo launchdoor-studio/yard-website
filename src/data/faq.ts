@@ -9,7 +9,7 @@ export const faq = [
   },
   {
     q: "What about Linux and Windows?",
-    a: "Linux is supported in the codebase — the PTY layer is written for Unix — but there is no packaged Linux build yet, so you would build from source. Windows is not supported.",
+    a: "Linux Mint 21+ and Ubuntu 22.04+ are supported. Build a .deb with ./scripts/install-and-launch.sh, or run npm run tauri dev. App chords use Ctrl+Shift so Ctrl+C/D/W still belong to the shell. Windows is not supported.",
   },
   {
     q: "Is it free?",

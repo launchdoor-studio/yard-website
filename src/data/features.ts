@@ -26,11 +26,11 @@ export const features: Feature[] = [
   },
   {
     title: "Paste screenshots into agents",
-    body: "⌘⇧V writes the clipboard image to a temp file and pastes the path — the way coding agents want images handed to them.",
+    body: "⌘⇧V on macOS, or Ctrl+Shift+I on Linux, writes the clipboard image to a temp file and pastes the path — the way coding agents want images handed to them.",
   },
   {
     title: "Clickable output",
-    body: "⌘-click any printed http or https URL, including OSC 8 hyperlinks from modern CLI tools, to open it in your default browser.",
+    body: "⌘-click on macOS, or Ctrl-click on Linux, any printed http or https URL, including OSC 8 hyperlinks from modern CLI tools, to open it in your default browser.",
   },
   {
     title: "Fifteen themes",
@@ -38,7 +38,7 @@ export const features: Feature[] = [
   },
   {
     title: "Tuned to the pixel",
-    body: "SF Mono by default or any font installed on your Mac, with separate UI and buffer sizes, line height, density, cursor style and scrollback.",
+    body: "SF Mono on macOS, Ubuntu Mono or DejaVu Sans Mono on Linux, or any installed monospace, with separate UI and buffer sizes, line height, density, cursor style and scrollback.",
   },
   {
     title: "Your layout comes back",

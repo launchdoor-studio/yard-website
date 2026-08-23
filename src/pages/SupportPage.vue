@@ -7,7 +7,7 @@ import { site } from "../data/site";
     <h1 class="text-3xl">Support</h1>
     <p class="mt-4 leading-relaxed text-subtle">
       Yard is a one-person project in beta. The fastest way to get something fixed is to open an
-      issue with what you did, what happened, and your macOS version.
+      issue with what you did, what happened, and your macOS or Linux version.
     </p>
     <p class="mt-6">
       <a
@@ -20,7 +20,7 @@ import { site } from "../data/site";
     <ul class="mt-4 space-y-2 text-sm leading-relaxed text-subtle">
       <li>· Apple silicon only. There is no Intel or universal build yet.</li>
       <li>· Signed but not notarized, so Gatekeeper warns on first launch.</li>
-      <li>· Linux is supported in the source but has no packaged build.</li>
+      <li>· Linux Mint 21+ / Ubuntu 22.04+ from source or a local .deb.</li>
       <li>· Windows is not supported.</li>
       <li>· Some upgrades change the terminal environment and need fresh panes.</li>
     </ul>
