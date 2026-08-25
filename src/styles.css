@@ -133,3 +133,9 @@ h1, h2, h3, .display {
 .fade-up {
   animation: fade-up 0.5s ease-out both;
 }
+
+.capture-backdrop {
+  background:
+    radial-gradient(circle at 25% 25%, rgb(245 167 66 / 0.2), transparent 38%),
+    linear-gradient(135deg, #181512, #090909);
+}

@@ -5,7 +5,6 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: "/", name: "home", component: HomePage },
-    { path: "/changelog", name: "changelog", component: () => import("./pages/ChangelogPage.vue") },
     { path: "/support", name: "support", component: () => import("./pages/SupportPage.vue") },
     { path: "/:pathMatch(.*)*", redirect: "/" },
   ],

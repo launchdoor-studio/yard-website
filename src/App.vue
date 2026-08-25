@@ -18,8 +18,9 @@ import SiteFooter from "./components/SiteFooter.vue";
         <span class="display text-sm font-bold">{{ site.name }}</span>
       </RouterLink>
       <nav class="flex items-center gap-5 text-sm text-subtle">
-        <RouterLink class="hidden hover:text-accent sm:inline" to="/changelog">Changelog</RouterLink>
-        <a class="hidden hover:text-accent sm:inline" :href="site.github">GitHub</a>
+        <a class="hidden hover:text-accent sm:inline" href="/#features">Features</a>
+        <a class="hidden hover:text-accent sm:inline" href="/#privacy">Privacy</a>
+        <RouterLink class="hidden hover:text-accent sm:inline" to="/support">Support</RouterLink>
         <ThemeToggle />
       </nav>
     </div>
