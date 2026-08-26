@@ -1,19 +1,6 @@
-<script setup lang="ts">
-import { site } from "../data/site";
-</script>
-
-<template>
-  <footer class="rule mt-24">
-    <div class="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-      <p>
-        Yard is a product of
-        <a class="text-subtle underline underline-offset-4 hover:text-accent" :href="site.studio.url">{{ site.studio.name }}</a>.
-      </p>
-      <nav class="flex flex-wrap gap-5">
-        <a class="hover:text-accent" href="/#features">Features</a>
-        <a class="hover:text-accent" href="/#privacy">Privacy</a>
-        <RouterLink class="hover:text-accent" to="/support">Support</RouterLink>
-      </nav>
-    </div>
-  </footer>
-</template>
+<script setup lang="ts">import { site } from "../data/site";</script>
+<template><footer class="site-footer"><div class="page-width footer-inner">
+  <div class="footer-brand"><img src="/logo.png" alt="" width="28" height="28" /><div><strong>{{ site.name }}</strong><span>Native screenshots for macOS.</span></div></div>
+  <nav aria-label="Footer navigation"><a href="/#features">Features</a><a href="/#privacy">Privacy</a><RouterLink to="/support">Support</RouterLink></nav>
+  <p>Made with care by <a :href="site.studio.url">{{ site.studio.name }}</a>.</p>
+</div></footer></template>
