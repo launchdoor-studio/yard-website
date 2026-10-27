@@ -11,6 +11,18 @@ export const site = {
   contactEmail: "aftaab@aftaab.dev",
 } as const;
 
+/**
+ * The current release. Keep `version` in step with MARKETING_VERSION in macos/project.yml, and set
+ * `available` to true only after scripts/release-macos.sh has uploaded the DMG, so the site never
+ * links to a missing file.
+ */
+export const release = {
+  version: "1.0.0",
+  available: false,
+  get downloadUrl() { return `https://downloads.tryyard.app/Yard-${this.version}.dmg`; },
+  requirements: "macOS 14 or later · Apple silicon and Intel",
+};
+
 /** Shown as the "Last updated" date on the privacy, terms, and refund pages. */
 export const legalUpdated = "October 26, 2026";
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { site } from "../data/site";
+import { release, site } from "../data/site";
 import PricingSection from "../components/PricingSection.vue";
 import demoVideo from "../assets/demo/yard-demo.mp4";
 import demoPoster from "../assets/demo/yard-demo-poster.jpg";
@@ -44,13 +44,15 @@ const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding",
   <section class="hero-shell">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-copy page-width">
-      <div class="availability-pill reveal reveal-1"><span class="status-dot" aria-hidden="true"></span>Native for macOS · Coming soon</div>
+      <div class="availability-pill reveal reveal-1"><span class="status-dot" aria-hidden="true"></span>Native for macOS · {{ release.available ? "Available now" : "Coming soon" }}</div>
       <h1 class="reveal reveal-2">Screenshots,<br /><span>the Mac way.</span></h1>
       <p class="hero-lede reveal reveal-3">{{ site.description }}</p>
       <div class="hero-actions reveal reveal-4">
-        <a class="button button-primary" href="#features">See what’s inside<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg></a>
+        <a v-if="release.available" class="button button-primary" :href="release.downloadUrl" download>Download for Mac<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9m-4-4 4 4 4-4M4.5 16h11" /></svg></a>
+        <a v-else class="button button-primary" href="#features">See what’s inside<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg></a>
         <span class="one-time-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 3.7-2.5 6.7-6 8.3-3.5-1.6-6-4.6-6-8.3V5l6-2.5Z" /><path d="m7.5 10 1.6 1.6 3.6-3.7" /></svg>Buy once. Own forever.</span>
       </div>
+      <p v-if="release.available" class="download-note reveal reveal-4">Version {{ release.version }} · {{ release.requirements }}</p>
     </div>
 
     <div class="product-stage page-width reveal reveal-5">
