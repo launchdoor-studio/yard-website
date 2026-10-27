@@ -3,6 +3,42 @@ export const site = {
   tagline: "Screenshots, the Mac way.",
   description:
     "A fast, private screenshot tool built from the ground up for macOS. Capture, annotate, and share without subscriptions or cloud uploads.",
-  url: "https://yardterm.app",
-  studio: { name: "maskedsyntax", url: "https://maskedsyntax.com" },
+  url: "https://tryyard.app",
+  studio: { name: "MaskedSyntax", url: "https://maskedsyntax.com" },
+  // The business that sells Yard, as named in the legal pages.
+  seller: "MaskedSyntax",
+  owner: "Aftaab Siddiqui",
+  contactEmail: "aftaab@aftaab.dev",
 } as const;
+
+/** Shown as the "Last updated" date on the privacy, terms, and refund pages. */
+export const legalUpdated = "October 26, 2026";
+
+export type Plan = {
+  id: "personal" | "team";
+  name: string;
+  price: number;
+  // Lemon Squeezy activation limit for this variant's license keys; keep in sync with the store.
+  macs: number;
+  audience: string;
+  // Lemon Squeezy checkout link for this variant. While null, its buy button reads "Coming soon".
+  checkoutUrl: string | null;
+};
+
+export const purchase = {
+  currency: "USD",
+  refundDays: 14,
+  // Percent off the Personal plan, given as a Lemon Squeezy discount code on request.
+  studentDiscount: 30,
+  // Lemon Squeezy's buyer portal, where customers find license keys, receipts, and invoices.
+  ordersUrl: "https://app.lemonsqueezy.com/my-orders",
+  plans: [
+    { id: "personal", name: "Personal", price: 19, macs: 2, audience: "For you, on your Mac and a spare.", checkoutUrl: "https://maskedsyntax.lemonsqueezy.com/checkout/buy/cd3527b0-6b09-48a4-90da-0e951bd0a728?enabled=2303685" },
+    { id: "team", name: "Team", price: 39, macs: 5, audience: "For a household or a small team.", checkoutUrl: "https://maskedsyntax.lemonsqueezy.com/checkout/buy/cd3527b0-6b09-48a4-90da-0e951bd0a728?enabled=2303709" },
+  ] as Plan[],
+} as const;
+
+export const personalPlan = purchase.plans[0];
+export const teamPlan = purchase.plans[1];
+/** True once any plan has a live checkout link. */
+export const onSale = purchase.plans.some((plan) => plan.checkoutUrl);

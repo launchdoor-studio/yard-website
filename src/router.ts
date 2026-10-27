@@ -6,6 +6,9 @@ export const router = createRouter({
   routes: [
     { path: "/", name: "home", component: HomePage },
     { path: "/support", name: "support", component: () => import("./pages/SupportPage.vue") },
+    { path: "/privacy", name: "privacy", component: () => import("./pages/PrivacyPage.vue") },
+    { path: "/terms", name: "terms", component: () => import("./pages/TermsPage.vue") },
+    { path: "/refunds", name: "refunds", component: () => import("./pages/RefundPage.vue") },
     { path: "/:pathMatch(.*)*", redirect: "/" },
   ],
   scrollBehavior(to, _from, saved) {

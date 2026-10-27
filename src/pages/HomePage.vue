@@ -1,21 +1,43 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { site } from "../data/site";
+import PricingSection from "../components/PricingSection.vue";
+import demoVideo from "../assets/demo/yard-demo.mp4";
+import demoPoster from "../assets/demo/yard-demo-poster.jpg";
+import CaptureDemo from "../components/mock/CaptureDemo.vue";
+import EditorMock from "../components/mock/EditorMock.vue";
+import PreviewMock from "../components/mock/PreviewMock.vue";
 
-const activeMode = ref<"area" | "window" | "screen">("area");
+const activeMode = ref<"area" | "window" | "display">("area");
 
+// The demo loops on its own unless the visitor prefers reduced motion.
+const demo = ref<HTMLVideoElement>();
+const demoControls = ref(false);
+onMounted(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    demo.value?.pause();
+    demoControls.value = true;
+  }
+});
+
+// Shortcuts match the app's defaults in macos/Yard/Shared/CaptureTypes.swift;
+// hints are the overlay's own text from CaptureSelectionCoordinator.swift.
 const captureModes = [
-  { id: "area", label: "Area", shortcut: "⌘ ⇧ 4" },
-  { id: "window", label: "Window", shortcut: "⌘ ⇧ 5" },
-  { id: "screen", label: "Screen", shortcut: "⌘ ⇧ 6" },
+  { id: "area", label: "Area", shortcut: "⇧ ⌘ 4", hint: "Drag to capture · Space for window · Esc to cancel" },
+  { id: "window", label: "Window", shortcut: "⇧ ⌘ 5", hint: "Click a window · Space for area · Esc to cancel" },
+  { id: "display", label: "Display", shortcut: "⇧ ⌘ 3", hint: "Captures the display under the pointer. Choose Display… in the menu bar picks one." },
 ] as const;
+const activeHint = computed(() => captureModes.find((mode) => mode.id === activeMode.value)!.hint);
 
 const features = [
-  { icon: "capture", title: "Capture in an instant", body: "Grab an area, a window, or the whole display with shortcuts that are always ready." },
+  { icon: "capture", title: "Capture in an instant", body: "Grab an area, a window, one display, or all of them at once, from a shortcut or the menu bar." },
   { icon: "preview", title: "Keep your flow", body: "A quiet floating preview lets you copy, drag, save, or edit without breaking focus." },
-  { icon: "edit", title: "Say what matters", body: "Add arrows, text, highlights, and secure redaction in a lightweight native editor." },
-  { icon: "sparkle", title: "Make it beautiful", body: "Turn raw captures into polished images with backgrounds, padding, and soft shadows." },
+  { icon: "edit", title: "Say what matters", body: "Crop, then add arrows, boxes, and text in a lightweight native editor." },
+  { icon: "sparkle", title: "Windows that look right", body: "Window captures keep their rounded corners and the native macOS shadow, or drop it." },
 ];
+
+const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding", "Screenshot history"];
+
 </script>
 
 <template>
@@ -31,68 +53,15 @@ const features = [
       </div>
     </div>
 
-    <div class="product-stage page-width reveal reveal-5" aria-label="A preview of Yard running on macOS">
-      <div class="ambient-orb ambient-orb-one" aria-hidden="true"></div><div class="ambient-orb ambient-orb-two" aria-hidden="true"></div>
-      <div class="mac-window">
-        <div class="window-bar">
-          <div class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="window-title"><img src="/logo.png" alt="" /> Screenshot 2026-08-26 at 9.41.18 AM</div>
-        </div>
-        <div class="editor-toolbar" aria-hidden="true">
-          <div class="toolbar-tools">
-            <span class="native-tool selected"><svg viewBox="0 0 18 18"><path d="m4 3 10 6.4-4.5 1L7 15 4 3Z" /></svg></span>
-            <span class="native-tool"><svg viewBox="0 0 18 18"><path d="M4 4v4M4 4h4M14 4v4M14 4h-4M4 14v-4M4 14h4M14 14v-4M14 14h-4" /></svg></span>
-            <span class="native-tool"><svg viewBox="0 0 18 18"><path d="M3.5 14.5 14.5 3.5M9.5 3.5h5v5" /></svg></span>
-            <span class="native-tool"><svg viewBox="0 0 18 18"><rect x="3.5" y="4" width="11" height="10" rx="1.5" /></svg></span>
-            <span class="native-tool text-tool">T</span>
-          </div>
-          <span class="toolbar-separator"></span>
-          <div class="toolbar-history"><span class="native-tool"><svg viewBox="0 0 18 18"><path d="M6 5H3v-3M3.4 5a6 6 0 1 1-.2 7" /></svg></span><span class="native-tool disabled"><svg viewBox="0 0 18 18"><path d="M12 5h3v-3M14.6 5a6 6 0 1 0 .2 7" /></svg></span></div>
-          <span class="toolbar-separator"></span>
-          <div class="toolbar-colors"><i class="active"></i><i></i><i></i><i></i><i></i></div>
-          <div class="stroke-picker">Medium <svg viewBox="0 0 12 12"><path d="m3 5 3 3 3-3" /></svg></div>
-          <span class="tool-hint">Select and drag annotations</span>
-        </div>
-        <div class="editor-canvas">
-          <div class="captured-window">
-            <div class="captured-titlebar"><div class="mini-lights"><i></i><i></i><i></i></div><span>Launch Plan</span><svg viewBox="0 0 16 16"><path d="M3 8h10M8 3v10" /></svg></div>
-            <div class="captured-app">
-              <aside class="captured-sidebar">
-                <strong>Northstar</strong>
-                <span class="side-active"><i></i>Overview</span><span><i></i>Tasks</span><span><i></i>Files</span><span><i></i>Notes</span>
-                <small>WORKSPACES</small><span><b class="avatar-dot"></b>Launch team</span>
-              </aside>
-              <div class="captured-content">
-                <div class="capture-breadcrumb">Projects&nbsp; / &nbsp;Summer launch</div>
-                <div class="capture-heading-row"><div><h3>Launch checklist</h3><p>Everything the team needs before release.</p></div><button>Share</button></div>
-                <div class="progress-row"><span><i></i></span><strong>8 of 10 complete</strong><small>80%</small></div>
-                <div class="task-list">
-                  <div><i class="check done"></i><span><strong>Final QA pass</strong><small>Completed by Mia</small></span><em>Done</em></div>
-                  <div><i class="check done"></i><span><strong>Update release notes</strong><small>Completed by Arjun</small></span><em>Done</em></div>
-                  <div class="annotated-task"><i class="check"></i><span><strong>Approve App Store build</strong><small>Waiting for final review</small></span><em>Ready for review</em></div>
-                </div>
-              </div>
-            </div>
-            <svg class="annotation-arrow" viewBox="0 0 160 95" aria-hidden="true"><path d="M10 76C48 44 81 33 137 29" /><path d="m119 16 19 13-16 18" /></svg>
-            <div class="annotation-box" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div class="editor-footer" aria-hidden="true">
-          <span class="image-size">1440 × 900 px</span><span class="footer-spacer"></span>
-          <span class="mac-button">Done</span><span class="mac-button"><svg viewBox="0 0 16 16"><rect x="6" y="5" width="7" height="8" rx="1.5" /><path d="M10.5 5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h2" /></svg>Copy</span><span class="mac-button primary"><svg viewBox="0 0 16 16"><path d="M8 2.5v7m0 0 2.5-2.5M8 9.5 5.5 7M3 12.5h10" /></svg>Save…</span>
-        </div>
-      </div>
-      <div class="floating-preview">
-        <div class="preview-thumb"><div class="thumb-page"><i></i><i></i><i></i></div></div>
-        <div class="preview-actions">
-          <span><svg viewBox="0 0 18 18"><path d="M4 13.5 13.2 4.3a1.4 1.4 0 0 1 2 2L6 15.5 3.5 16l.5-2.5Z" /></svg>Edit</span>
-          <span><svg viewBox="0 0 18 18"><rect x="6" y="6" width="8" height="8" rx="1.5" /><path d="M12 6V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1" /></svg>Copy</span>
-          <span><svg viewBox="0 0 18 18"><path d="M9 3v8m0 0 3-3M9 11 6 8M4 14h10" /></svg>Save</span>
-          <i></i>
-          <button aria-label="Delete"><svg viewBox="0 0 18 18"><path d="M4 5h10M7 5V3.5h4V5M6 7v7M9 7v7M12 7v7M5 5l.7 11h6.6L13 5" /></svg></button>
-          <button aria-label="Dismiss"><svg viewBox="0 0 18 18"><path d="m5 5 8 8m0-8-8 8" /></svg></button>
-        </div>
-      </div>
+    <div class="product-stage page-width reveal reveal-5">
+      <div class="stage-desktop"><EditorMock /></div>
+    </div>
+  </section>
+
+  <section class="section page-width demo-section">
+    <div class="section-heading"><p class="eyebrow">See it in action</p><h2>Shortcut to clipboard<br />in seconds.</h2><p>Press ⇧⌘4, drag, mark it up, copy. This is Yard’s real flow, start to finish.</p></div>
+    <div class="demo-frame">
+      <video ref="demo" :src="demoVideo" :poster="demoPoster" :controls="demoControls" autoplay muted loop playsinline preload="metadata" width="1600" height="1000" aria-label="Yard demo: capturing an area, opening it in the editor, drawing a box and an arrow, and copying it"></video>
     </div>
   </section>
 
@@ -108,6 +77,7 @@ const features = [
         </div><h3>{{ feature.title }}</h3><p>{{ feature.body }}</p>
       </article>
     </div>
+    <div class="roadmap-row"><span>Coming next</span><ul><li v-for="item in roadmap" :key="item">{{ item }}</li></ul></div>
   </section>
 
   <section class="capture-section">
@@ -117,13 +87,13 @@ const features = [
           <button v-for="mode in captureModes" :key="mode.id" :class="['mode-row', { active: activeMode === mode.id }]" type="button" role="tab" :aria-selected="activeMode === mode.id" @click="activeMode = mode.id"><span><i></i>{{ mode.label }}</span><kbd>{{ mode.shortcut }}</kbd></button>
         </div>
       </div>
-      <div class="capture-demo" :data-mode="activeMode">
-        <div class="desktop-menubar"><span>●</span><span>Yard</span><i></i><span>Wed 9:41</span></div>
-        <div class="desktop-folder folder-one"><i></i><span>Projects</span></div><div class="desktop-folder folder-two"><i></i><span>Images</span></div>
-        <div class="selection-box"><span class="selection-size">{{ activeMode === 'screen' ? '2560 × 1664' : activeMode === 'window' ? '1440 × 900' : '1280 × 720' }}</span><i v-for="n in 8" :key="n"></i></div>
-        <div class="capture-cursor" aria-hidden="true"><svg viewBox="0 0 28 34"><path d="M3 2.5v24l6.3-6.1 4 9.6 4-1.8-4-9.4h8.8L3 2.5Z" /></svg></div>
-      </div>
+      <div><CaptureDemo :mode="activeMode" /><p class="capture-hint">{{ activeHint }}</p></div>
     </div>
+  </section>
+
+  <section class="section page-width preview-section">
+    <div class="preview-stage"><PreviewMock /></div>
+    <div class="capture-copy"><p class="eyebrow">Right where you left it</p><h2>Every capture,<br />one click from done.</h2><p>By default, each screenshot lands in a small panel in the corner of your screen. Click it to edit, drag it straight into Slack, Mail, or Finder, copy it in one click, or save it wherever you like. It tucks itself away after 5, 10, or 30 seconds, or stays until you dismiss it.</p></div>
   </section>
 
   <section id="privacy" class="section page-width">
@@ -137,7 +107,5 @@ const features = [
     </div>
   </section>
 
-  <section class="ownership-section page-width">
-    <img src="/logo.png" alt="Yard app icon" width="96" height="96" /><p class="eyebrow">A small app with a simple deal</p><h2>Buy it once.<br />Keep it forever.</h2><p>No subscription to remember. No account to maintain. Just a focused, native Mac app that is yours.</p><div class="launch-chip"><span class="status-dot"></span>In development for macOS 14+</div>
-  </section>
+  <PricingSection />
 </template>
