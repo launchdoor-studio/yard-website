@@ -7,7 +7,6 @@ export const site = {
   studio: { name: "MaskedSyntax", url: "https://maskedsyntax.com" },
   // The business that sells Yard, as named in the legal pages.
   seller: "MaskedSyntax",
-  owner: "Aftaab Siddiqui",
   contactEmail: "aftaab@aftaab.dev",
 } as const;
 
@@ -24,7 +23,7 @@ export const release = {
 };
 
 /** Shown as the "Last updated" date on the privacy, terms, and refund pages. */
-export const legalUpdated = "October 26, 2026";
+export const legalUpdated = "October 28, 2026";
 
 export type Plan = {
   id: "personal" | "team";
