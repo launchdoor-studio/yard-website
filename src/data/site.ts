@@ -17,7 +17,7 @@ export const site = {
  */
 export const release = {
   version: "1.0.0",
-  available: false,
+  available: true,
   get downloadUrl() { return `https://downloads.tryyard.app/Yard-${this.version}.dmg`; },
   requirements: "macOS 14 or later · Apple silicon and Intel",
 };
