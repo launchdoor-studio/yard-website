@@ -8,14 +8,14 @@ const supportEmail = "aftaab@aftaab.dev";
   <section class="support-page page-width">
     <div class="availability-pill"><span class="status-dot"></span>{{ release.available ? "Available now" : "Coming soon" }}</div>
     <h1>Support for Yard.</h1>
-    <p class="support-lede">Need help getting set up, found a bug, or have an idea? Email <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a> and you’ll hear back directly.</p>
+    <p class="support-lede">Need help getting set up, found a bug, or have an idea? Email <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a> and you'll hear back directly.</p>
 
     <h2 class="support-section-title">Your first capture</h2>
     <div class="support-card">
       <div class="support-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></div>
       <div>
         <h2>1. Allow Screen Recording</h2>
-        <p>Move Yard to your Applications folder and open it. Yard needs one permission, Screen Recording, because that’s how macOS lets an app read what’s on screen. Captures are made on your Mac and never uploaded. When asked, allow it in System Settings → Privacy &amp; Security → Screen Recording, then quit and reopen Yard.</p>
+        <p>Move Yard to your Applications folder and open it. Yard needs one permission, Screen Recording, because that's how macOS lets an app read what's on screen. Captures are made on your Mac and never uploaded. When asked, open System Settings, go to Privacy &amp; Security, then Screen Recording, and turn Yard on. Then quit and reopen Yard.</p>
       </div>
     </div>
     <div class="support-card">
@@ -28,7 +28,7 @@ const supportEmail = "aftaab@aftaab.dev";
           <li><kbd>⌘</kbd><kbd>⇧</kbd><kbd>5</kbd> capture a window</li>
           <li><kbd>⌘</kbd><kbd>⇧</kbd><kbd>3</kbd> capture the display under the pointer</li>
         </ul>
-        <p>These are the same keys as Apple’s built-in screenshot shortcuts, so turn Apple’s off first: System Settings → Keyboard → Keyboard Shortcuts → Screenshots. You can also pick your own keys in Yard’s Settings, or start a capture from the Yard icon in the menu bar.</p>
+        <p>These are the same keys as Apple's built-in screenshot shortcuts, so turn Apple's off first. Open System Settings, go to Keyboard, click Keyboard Shortcuts, then choose Screenshots. You can also pick your own keys in Yard's Settings, or start a capture from the Yard icon in the menu bar.</p>
       </div>
     </div>
     <div class="support-card">
@@ -44,12 +44,12 @@ const supportEmail = "aftaab@aftaab.dev";
       <div class="support-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5h.01" /></svg></div>
       <div>
         <ul class="support-list support-checks">
-          <li><strong>Apple’s screenshot tool opens instead.</strong> macOS’s own shortcuts are still on and use the same keys. Turn them off under Keyboard Shortcuts → Screenshots, or give Yard different keys.</li>
-          <li><strong>Check for a shortcut conflict.</strong> In Yard’s Settings, an orange ⚠ next to a shortcut means another app or macOS already uses it. Hover it for details, then pick a different combination.</li>
-          <li><strong>Check Screen Recording.</strong> Make sure Yard is switched on in Privacy &amp; Security → Screen Recording. If it is but captures still fail or come back blank, switch it off and on again, then quit and reopen Yard.</li>
-          <li><strong>Make sure Yard is running.</strong> Look for the Yard icon in the menu bar. If it’s missing, open Yard from Applications.</li>
+          <li><strong>Apple's screenshot tool opens instead.</strong> macOS's own shortcuts are still on and use the same keys. Turn them off in System Settings under Keyboard, Keyboard Shortcuts, Screenshots, or give Yard different keys.</li>
+          <li><strong>Check for a shortcut conflict.</strong> In Yard's Settings, an orange warning icon next to a shortcut means another app or macOS already uses it. Hover it for details, then pick a different combination.</li>
+          <li><strong>Check Screen Recording.</strong> Make sure Yard is switched on in System Settings, under Privacy &amp; Security, then Screen Recording. If it is but captures still fail or come back blank, switch it off and on again, then quit and reopen Yard.</li>
+          <li><strong>Make sure Yard is running.</strong> Look for the Yard icon in the menu bar. If it's missing, open Yard from Applications.</li>
         </ul>
-        <p>Still stuck? Email <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a> with your macOS version and what you’re seeing.</p>
+        <p>Still stuck? Email <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a> with your macOS version and what you're seeing.</p>
       </div>
     </div>
 

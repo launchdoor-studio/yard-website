@@ -37,7 +37,7 @@ import { personalPlan, purchase, site, teamPlan } from "../data/site";
     <p>Your license ends automatically if you breach these terms, or if your purchase is refunded or charged back. When it ends, you must stop using Yard.</p>
 
     <h2>Disclaimer</h2>
-    <p>Yard is provided “as is” and “as available”. To the extent the law allows, we disclaim all warranties, express or implied, including merchantability, fitness for a particular purpose, and non-infringement.</p>
+    <p>Yard is provided "as is" and "as available". To the extent the law allows, we disclaim all warranties, express or implied, including merchantability, fitness for a particular purpose, and non-infringement.</p>
 
     <h2>Limitation of liability</h2>
     <p>To the extent the law allows, {{ site.seller }} is not liable for any indirect, incidental, special, or consequential damages, or for lost data or profits, arising from your use of Yard. Our total liability is limited to the amount you paid for Yard. Nothing in these terms limits rights you have under consumer law that cannot be waived.</p>

@@ -5,7 +5,7 @@ import { site } from "../data/site";
 
 <template>
   <LegalPage title="Privacy Policy" lede="Yard is a screenshot tool, so it sees what is on your screen. It is designed to keep what you capture on your Mac.">
-    <p>This policy covers the Yard app and this website, provided by {{ site.seller }} (“we”).</p>
+    <p>This policy covers the Yard app and this website, provided by {{ site.seller }} ("we").</p>
 
     <h2>Screenshots and the app</h2>
     <p>Yard uses macOS Screen Recording permission to capture images when you ask it to. Your captures, edits, and settings are stored locally on your Mac. Yard does not upload your captures to us, and it does not include analytics or advertising tools.</p>
