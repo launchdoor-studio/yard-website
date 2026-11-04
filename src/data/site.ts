@@ -44,8 +44,8 @@ export const purchase = {
   // Lemon Squeezy's buyer portal, where customers find license keys, receipts, and invoices.
   ordersUrl: "https://app.lemonsqueezy.com/my-orders",
   plans: [
-    { id: "personal", name: "Personal", price: 19, macs: 2, audience: "For you, on your Mac and a spare.", checkoutUrl: "https://maskedsyntax.lemonsqueezy.com/checkout/buy/cd3527b0-6b09-48a4-90da-0e951bd0a728?enabled=2303685" },
-    { id: "team", name: "Team", price: 39, macs: 5, audience: "For a household or a small team.", checkoutUrl: "https://maskedsyntax.lemonsqueezy.com/checkout/buy/cd3527b0-6b09-48a4-90da-0e951bd0a728?enabled=2303709" },
+    { id: "personal", name: "Personal", price: 19, macs: 2, audience: "For you, on your Mac and a spare.", checkoutUrl: "https://maskedsyntax.lemonsqueezy.com/checkout/buy/8bf4d1d7-33e9-4523-9bce-17378fe9ca1d?enabled=2336415" },
+    { id: "team", name: "Team", price: 39, macs: 5, audience: "For a household or a small team.", checkoutUrl: "https://maskedsyntax.lemonsqueezy.com/checkout/buy/8bf4d1d7-33e9-4523-9bce-17378fe9ca1d?enabled=2336416" },
   ] as Plan[],
 } as const;
 
