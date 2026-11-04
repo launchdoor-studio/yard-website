@@ -89,7 +89,11 @@ const selection = computed(() => {
 });
 const sizeLabel = computed(() => `${Math.round(selection.value.w * pxPerCqw)} × ${Math.round(selection.value.h * pxPerCqw)}`);
 
-const previewIn = computed(() => span(time.value, 3.0, 3.25) * (time.value < 4.2 ? 1 : 0));
+// The preview card grows out of the corner, shows its actions once the pointer is over it,
+// and closes the moment the editor opens; its countdown stops while hovered.
+const previewIn = computed(() => span(time.value, 3.0, 3.3) * (time.value < 4.2 ? 1 : 0));
+const previewHovered = computed(() => time.value >= 3.7);
+const previewProgress = computed(() => 1 - (Math.min(time.value, 3.7) - 3.0) / 10);
 const editorIn = computed(() => (time.value < 11.25 ? span(time.value, 4.2, 4.45) : 1 - span(time.value, 11.25, 11.45)));
 const tool = computed(() => (time.value >= 7.35 ? "arrow" : time.value >= 5.25 ? "rectangle" : "select"));
 const rectK = computed(() => span(time.value, 5.8, 6.6));
@@ -133,9 +137,9 @@ const crosshair = computed(() => overlayOn.value);
       </div>
     </div>
 
-    <div class="reel-preview" :style="{ opacity: previewIn, transform: `translateX(${(1 - previewIn) * 30}px)`, visibility: previewIn > 0 ? 'visible' : 'hidden' }">
-      <PreviewMock>
-        <div class="mp-image reel-crop"><div class="reel-crop-inner" :style="cropStyle"><MacDesktop /></div></div>
+    <div class="reel-preview" :style="{ opacity: previewIn, transform: `translateY(${(1 - previewIn) * 0.66}cqw) scale(${0.9 + previewIn * 0.1})`, visibility: previewIn > 0 ? 'visible' : 'hidden' }">
+      <PreviewMock :hovered="previewHovered" :progress="previewProgress" :size-label="`${capture.w} × ${capture.h}`">
+        <div class="reel-crop" :style="{ aspectRatio: `${capture.w} / ${capture.h}` }"><div class="reel-crop-inner" :style="cropStyle"><MacDesktop /></div></div>
       </PreviewMock>
     </div>
 

@@ -7,6 +7,8 @@ import demoPoster from "../assets/demo/yard-demo-poster.jpg";
 import CaptureDemo from "../components/mock/CaptureDemo.vue";
 import EditorMock from "../components/mock/EditorMock.vue";
 import PreviewMock from "../components/mock/PreviewMock.vue";
+import stackPhoto from "../assets/mock/photo-3.jpg";
+import stackWallpaper from "../assets/mock/wallpaper.jpg";
 
 const activeMode = ref<"area" | "window" | "display">("area");
 
@@ -94,8 +96,14 @@ const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding",
   </section>
 
   <section class="section page-width preview-section">
-    <div class="preview-stage"><PreviewMock /></div>
-    <div class="capture-copy"><p class="eyebrow">Right where you left it</p><h2>Every capture,<br />one click from done.</h2><p>By default, each screenshot lands in a small panel in the corner of your screen. Click it to edit, drag it straight into Slack, Mail, or Finder, copy it in one click, or save it wherever you like. It tucks itself away after 5, 10, or 30 seconds, or stays until you dismiss it.</p></div>
+    <div class="preview-stage">
+      <div class="preview-stack">
+        <PreviewMock size-label="960 × 640" :progress="0.18"><img :src="stackPhoto" alt="" width="480" height="320" /></PreviewMock>
+        <PreviewMock size-label="1672 × 941" :progress="0.46"><img :src="stackWallpaper" alt="" width="1672" height="941" /></PreviewMock>
+        <PreviewMock hovered :progress="0.8" />
+      </div>
+    </div>
+    <div class="capture-copy"><p class="eyebrow">Right where you left it</p><h2>Every capture,<br />one click from done.</h2><p>By default, each screenshot lands as a small card in the corner of your screen. Point at it to copy or save, click it to edit, or drag it straight into Slack, Mail, or Finder. Take a few in a row and they stack up. Each one tucks itself away after 5, 10, or 30 seconds, or stays until you dismiss it.</p></div>
   </section>
 
   <section id="privacy" class="section page-width">

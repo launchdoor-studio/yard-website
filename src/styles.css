@@ -72,7 +72,7 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 
 /* App mockups. Values come from the SwiftUI views they mirror, shown in the light appearance. */
 .mock-editor, .mock-preview, .capture-demo, .demo-reel { --mac-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; --mac-blue: #0a7aff; font-family: var(--mac-font); color: #1d1d1f; letter-spacing: 0; }
-.mock-editor svg, .mock-preview svg, .capture-demo svg { stroke-width: 1.4; }
+.mock-editor svg, .capture-demo svg { stroke-width: 1.4; }
 .me-lights { display: flex; gap: 8px; }.me-lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.12); }.me-lights i:nth-child(2) { background: #febc2e; }.me-lights i:nth-child(3) { background: #28c840; }
 
 .stage-desktop { padding: clamp(28px,6vw,72px) clamp(14px,5vw,64px); border-radius: 22px; background: #3a2420 url(./assets/mock/wallpaper.jpg) center / cover; box-shadow: 0 35px 70px -35px rgba(0,0,0,.5); }
@@ -86,18 +86,32 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .me-popup { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 92px; height: 24px; margin-left: 6px; padding: 0 6px 0 9px; border-radius: 6px; background: rgba(0,0,0,.055); font-size: 13px; }.me-popup svg { width: 9px; height: 13px; stroke-width: 1.6; }
 .me-hint { margin-left: auto; padding-left: 10px; white-space: nowrap; color: #8a8a8e; font-size: 11px; }
 .me-canvas { display: grid; place-items: center; aspect-ratio: 1040 / 600; padding: 24px; background: #f4f4f4; }
-.me-image { position: relative; width: 100%; max-height: 100%; aspect-ratio: 1672 / 941; box-shadow: 0 5px 14px rgba(0,0,0,.28); }.me-image img { display: block; width: 100%; height: 100%; object-fit: cover; }.mp-image { display: block; object-fit: cover; }.me-annotations { position: absolute; inset: 0; width: 100%; height: 100%; }.me-annotations text { font-family: var(--mac-font); }
+.me-image { position: relative; width: 100%; max-height: 100%; aspect-ratio: 1672 / 941; box-shadow: 0 5px 14px rgba(0,0,0,.28); }.me-image img { display: block; width: 100%; height: 100%; object-fit: cover; }.me-annotations { position: absolute; inset: 0; width: 100%; height: 100%; }.me-annotations text { font-family: var(--mac-font); }
 .me-footer { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid #e3e3e3; font-size: 13px; }.me-size { color: #8a8a8e; font-size: 11px; font-variant-numeric: tabular-nums; }.me-spacer { flex: 1; }
 .me-push { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.18),0 1px 1px rgba(0,0,0,.06); }.me-push svg { width: 14px; height: 14px; }.me-push.is-prominent { background: var(--mac-blue); color: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
 
 .preview-section { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 96px; }
 .preview-stage { display: flex; justify-content: flex-end; align-items: flex-end; min-height: 440px; padding: 24px; border-radius: 22px; background: #3a2420 url(./assets/mock/wallpaper.jpg) 70% 60% / cover; box-shadow: 0 35px 70px -35px rgba(0,0,0,.5); }
-.mock-preview { width: 350px; max-width: 100%; display: flex; flex-direction: column; gap: 9px; }
-.mp-thumb { aspect-ratio: 350 / 197; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.2),0 3px 8px rgba(0,0,0,.24); display: grid; place-items: center; background-color: #f6f6f6; background-image: repeating-conic-gradient(rgba(0,0,0,.07) 0 25%,transparent 0 50%); background-size: 20px 20px; }
-.mp-image { height: calc(100% - 12px); width: auto; max-width: calc(100% - 12px); aspect-ratio: 1672 / 941; }
-.mp-actions { align-self: center; display: flex; align-items: center; gap: 8px; padding: 9px; border-radius: 14px; background: rgba(240,240,240,.9); backdrop-filter: blur(30px); box-shadow: 0 0 0 1px rgba(0,0,0,.18),0 3px 7px rgba(0,0,0,.2); }
-.mp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 60px; height: 28px; padding: 0 12px; border-radius: 6px; background: rgba(0,0,0,.06); font-size: 13px; font-weight: 500; }.mp-btn svg { width: 14px; height: 14px; }
-.mp-divider { width: 1px; height: 26px; background: rgba(0,0,0,.12); }.mp-icon { display: grid; place-items: center; width: 24px; color: #8a8a8e; }.mp-icon svg { width: 17px; height: 17px; }
+/* The capture preview card (PreviewMock). 1em = 10 pt in the app; the card is 22.4 × 15em. */
+.mock-preview { position: relative; flex: none; width: 22.4em; height: 15em; overflow: hidden; border-radius: 1.2em; color: #fff; background: #222; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 .5px rgba(0,0,0,.28),0 .5em 1.2em rgba(0,0,0,.32); isolation: isolate; }
+.mp-fill, .mp-fit { position: absolute; inset: 0; display: grid; place-items: center; }
+.mp-fill { z-index: -1; filter: blur(1.8em) saturate(.8) brightness(.88); transform: scale(1.15); }
+.mp-fill > *, .mp-fill img { width: 100%; height: 100%; object-fit: cover; }
+.mp-fit > *, .mp-fit img { display: block; width: 100%; max-height: 100%; object-fit: contain; }
+.mp-dim { position: absolute; inset: 0; background: rgba(0,0,0,.42); opacity: 0; transition: opacity .14s ease-out; }
+.mp-size { position: absolute; left: .8em; bottom: .8em; padding: .3em .7em; border-radius: 99px; background: rgba(0,0,0,.5); font: 600 1.1em/1.2 var(--mac-font); font-variant-numeric: tabular-nums; transition: opacity .14s ease-out; }
+.mp-actions { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7em; opacity: 0; transition: opacity .14s ease-out; }
+/* 104 × 30 pt pills in 13 pt semibold: sizes below are in the pill's own em. */
+.mp-pill { display: inline-flex; align-items: center; justify-content: center; gap: .4em; width: 8em; height: 2.3em; border-radius: 99px; background: rgba(70,70,74,.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); font: 600 1.3em var(--mac-font); }.mp-pill svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mp-corner { position: absolute; top: .8em; display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: rgba(70,70,74,.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.mp-corner svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mp-close { left: .8em; }.mp-delete { right: .8em; }
+.mp-hint { position: absolute; bottom: .8em; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.75); font: 500 1.1em var(--mac-font); white-space: nowrap; }
+.mp-progress { position: absolute; left: 0; bottom: 0; height: .2em; border-radius: 99px; background: rgba(255,255,255,.85); box-shadow: 0 0 .1em rgba(0,0,0,.4); }
+.mock-preview.is-hovered .mp-dim, .mock-preview.is-hovered .mp-actions { opacity: 1; }.mock-preview.is-hovered .mp-size { opacity: 0; }
+/* Home page: a stack of three, newest in the corner with the pointer over it. */
+.preview-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 1em; font-size: 13px; }
+.preview-stack .mock-preview:not(:last-child) { opacity: .97; }
 
 .capture-hint { margin: 16px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 
@@ -113,7 +127,7 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
   .me-canvas { padding: 14px; }
   .me-footer { gap: 6px; padding: 7px 9px; font-size: 11px; }.me-size { font-size: 9px; }.me-push { height: 21px; padding: 0 7px; }
   .preview-stage { min-height: 0; padding: 14px; }
-.mp-actions { gap: 5px; padding: 7px; }.mp-btn { min-width: 0; padding: 0 8px; font-size: 12px; }
+.preview-stack { font-size: 11px; }
 }
 .capture-grid > *, .preview-section > * { min-width: 0; }
 
@@ -176,13 +190,16 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .reel-overlay, .reel-dim { position: absolute; inset: 0; }.reel-dim { background: rgba(0,0,0,.42); }
 .reel-hint { top: 33cqw; }
 .reel-selection { transition: none; }
-.reel-preview { position: absolute; right: 1.2cqw; bottom: 1.2cqw; }
+/* 224 pt of a 1512 pt screen, 20 pt from the corner. */
+.reel-preview { position: absolute; right: 1.32cqw; bottom: 1.32cqw; font-size: calc(14.81cqw / 22.4); transform-origin: 100% 100%; }
 .reel-editor { position: absolute; top: 6cqw; left: 50%; width: 1040px; margin-left: -520px; }
 .reel-crop { position: relative; overflow: hidden; }.reel-crop-inner { position: absolute; aspect-ratio: 16 / 10; container-type: inline-size; }
 .reel-keys { position: absolute; left: 50%; bottom: 5cqw; display: flex; gap: .8cqw; transform: translateX(-50%); }.reel-keys kbd { display: grid; place-items: center; min-width: 5cqw; height: 5cqw; padding: 0 1.2cqw; border-radius: 1.1cqw; background: rgba(28,28,30,.78); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14),0 .6cqw 1.6cqw rgba(0,0,0,.35); color: #fff; font: 600 2.3cqw var(--mac-font); }
 .reel-cursor { position: absolute; z-index: 5; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.45)); }
 .reel-arrow { width: 1.8cqw; fill: #111; stroke: #fff; stroke-width: 1.6; transform: translate(-11%,-7%); transform-origin: 11% 7%; }.reel-arrow.pressed { transform: translate(-11%,-7%) scale(.88); }
 .reel-crosshair { width: 2cqw; stroke: #fff; stroke-width: 1.5; transform: translate(-50%,-50%); }
+/* Every reel frame is a pure function of t, so nothing may animate on its own clock. */
+.demo-reel .mock-preview, .demo-reel .mock-preview * { transition: none !important; }
 .demo-reel.is-measuring .reel-editor, .demo-reel.is-measuring .reel-preview { transform: none !important; }
 
 .demo-section { padding-bottom: 0; }.demo-frame { margin-top: 48px; overflow: hidden; border-radius: 20px; background: #1b1310; box-shadow: 0 0 0 1px var(--line),0 40px 80px -40px rgba(0,0,0,.5); }.demo-frame video { display: block; width: 100%; height: auto; }
