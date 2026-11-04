@@ -3,6 +3,29 @@
     <channel>
         <title>Yard</title>
         <item>
+            <title>1.0.1</title>
+            <pubDate>Wed, 04 Nov 2026 15:15:16 +0530</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>Yard 1.0.1</h2>
+<p>A new floating preview and sharper captures.</p>
+<ul>
+  <li><strong>Redesigned preview.</strong> Each capture appears as a small card in the corner. Point at it to copy or save, click it to edit, or drag it into another app.</li>
+  <li><strong>Previews stack.</strong> Take several captures in a row and each keeps its own card, up to five at once.</li>
+  <li><strong>Swipe to dismiss.</strong> Swipe a card toward the screen edge with two fingers on the trackpad to close it.</li>
+  <li><strong>Choose the corner.</strong> A new Preview position setting puts previews in any corner of the screen.</li>
+  <li><strong>Pauses while you look.</strong> The countdown stops while the pointer is over a card or the save dialog is open, and a thin line shows the time left.</li>
+  <li><strong>Sharper captures.</strong> Full-screen captures now use your display’s full Retina resolution, area selections line up with screen pixels, and the editor no longer enlarges small captures.</li>
+  <li><strong>Right size everywhere.</strong> Saved and copied screenshots keep their Retina resolution, so they open and paste at the size they were on screen.</li>
+</ul>
+]]></description>
+            <enclosure url="https://downloads.tryyard.app/Yard-1.0.1.dmg" length="3198438" type="application/octet-stream" sparkle:edSignature="djwdisVupEcmlIGm04AcJ6CUZTpxI31XGF/aGwLdW2e+VUQVs+vHZQZprbVph64kczA81QrduMq5UThSxwT/CA=="/>
+            <sparkle:deltas>
+                <enclosure url="https://downloads.tryyard.app/Yard2-1.delta" sparkle:deltaFrom="1" length="216902" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="DTHWKiwX039weyYaRXRV5c9kvPMTGDXDDDCw7hlS/s1x4eysXgp1YsK9e/YFIeS/MlznioAJ9KJPUNOafAQ0Aw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.0.0</title>
             <pubDate>Wed, 04 Nov 2026 14:14:27 +0530</pubDate>
             <sparkle:version>1</sparkle:version>
