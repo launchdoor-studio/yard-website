@@ -1,3 +1,9 @@
 {
+  "redirects": [
+    { "source": "/threads", "destination": "/?utm_source=threads&utm_medium=social", "permanent": false },
+    { "source": "/threads/:content", "destination": "/?utm_source=threads&utm_medium=social&utm_content=:content", "permanent": false },
+    { "source": "/x", "destination": "/?utm_source=x&utm_medium=social", "permanent": false },
+    { "source": "/x/:content", "destination": "/?utm_source=x&utm_medium=social&utm_content=:content", "permanent": false }
+  ],
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
 }
