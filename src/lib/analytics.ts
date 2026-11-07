@@ -5,7 +5,6 @@
 // isn't loaded, so analytics can never break the site. Event names and parameters are documented
 // in marketing/ANALYTICS.md; keep the two in step.
 import { ref } from "vue";
-import type { RouteLocationNormalized } from "vue-router";
 import { release, type Plan, purchase } from "../data/site";
 
 type Params = Record<string, unknown>;
@@ -58,7 +57,10 @@ export function initAnalytics() {
   if (stored) gtag("consent", "update", { analytics_storage: stored });
   gtag("set", "url_passthrough", true);
   gtag("js", new Date());
-  gtag("config", id, { send_page_view: false, ...(debug ? { debug_mode: true } : {}) });
+  // GA sends page_view itself: on load, and on each route change via the stream's "page changes
+  // based on browser history events" setting. (send_page_view: false is ignored by current GA
+  // properties, so sending our own as well would count every page twice.)
+  gtag("config", id, debug ? { debug_mode: true } : {});
 
   const script = document.createElement("script");
   script.async = true;
@@ -79,19 +81,16 @@ export function track(name: string, params: Params = {}) {
   gtag("event", name, params);
 }
 
-const pageTitles: Record<string, string> = { home: "Home", support: "Support", privacy: "Privacy Policy", terms: "Terms", refunds: "Refunds", thanks: "Thanks" };
-let lastPath: string | null = null;
+const pageTitles: Record<string, string> = { support: "Support", privacy: "Privacy Policy", terms: "Terms", refunds: "Refunds", thanks: "Thanks" };
+const homeTitle = document.title;
 
-/** One page_view per route path. Hash jumps such as /#pricing stay on the same page. */
-export function pageView(to: RouteLocationNormalized) {
-  if (to.path === lastPath) return;
-  lastPath = to.path;
-  const search = new URLSearchParams(to.query as Record<string, string>).toString();
-  track("page_view", {
-    page_path: to.path,
-    page_location: `${location.origin}${to.path}${search ? `?${search}` : ""}`,
-    page_title: `Yard · ${pageTitles[String(to.name)] ?? to.path}`,
-  });
+/**
+ * Gives each route its own document title, which GA reports as the page title. Call it before the
+ * URL changes (router.beforeResolve), so GA's history-change page_view picks up the new title.
+ */
+export function setPageTitle(to: { name?: unknown }) {
+  const title = pageTitles[String(to.name)];
+  document.title = title ? `${title} · Yard` : homeTitle;
 }
 
 // ── Typed helpers for the events the funnel depends on ──────────────────────────────────────
