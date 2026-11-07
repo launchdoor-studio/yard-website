@@ -90,7 +90,7 @@ const homeTitle = document.title;
  */
 export function setPageTitle(to: { name?: unknown }) {
   const title = pageTitles[String(to.name)];
-  document.title = title ? `${title} · Yard` : homeTitle;
+  document.title = title ? `Yard: ${title}` : homeTitle;
 }
 
 // ── Typed helpers for the events the funnel depends on ──────────────────────────────────────

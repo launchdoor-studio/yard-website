@@ -17,7 +17,7 @@ const navClick = (event: MouseEvent) => {
   <header class="site-header"><div class="page-width header-inner">
     <RouterLink to="/" class="brand" aria-label="Yard home"><img src="/logo.png" alt="" width="32" height="32" /><span>{{ site.name }}</span></RouterLink>
     <nav class="site-nav" aria-label="Main navigation" @click="navClick"><a href="/#features">Features</a><a href="/#privacy">Privacy</a><a href="/#pricing">Pricing</a><RouterLink to="/support">Support</RouterLink></nav>
-    <div class="header-actions"><ThemeToggle /><a class="header-pill" href="/#pricing" @click="trackCta('header_buy', 'header')">{{ onSale ? `Buy · from $${personalPlan.price}` : "Coming soon" }}</a></div>
+    <div class="header-actions"><ThemeToggle /><a class="header-pill" href="/#pricing" @click="trackCta('header_buy', 'header')">{{ onSale ? `Buy from $${personalPlan.price}` : "Coming soon" }}</a></div>
   </div></header>
   <main id="main"><RouterView /></main><SiteFooter /><ConsentBar />
 </template>

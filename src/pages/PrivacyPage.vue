@@ -5,7 +5,7 @@ import { site } from "../data/site";
 
 <template>
   <LegalPage title="Privacy Policy" lede="Yard is a screenshot tool, so it sees what is on your screen. It is designed to keep what you capture on your Mac.">
-    <p>This policy covers the Yard app and this website, provided by {{ site.seller }} (“we”).</p>
+    <p>This policy covers the Yard app and this website, provided by {{ site.seller }} ("we").</p>
 
     <h2>Screenshots and the app</h2>
     <p>Yard uses macOS Screen Recording permission to capture images when you ask it to. Your captures, edits, and settings are stored locally on your Mac. Yard does not upload your captures to us, and it does not include analytics or advertising tools.</p>
@@ -22,8 +22,8 @@ import { site } from "../data/site";
 
     <h2>This website and downloads</h2>
     <p>This website uses an analytics service to understand how visitors find and use it, for example which pages are viewed, which buttons are clicked, and whether a visit leads to a download or a purchase. The service may set cookies and collects technical information such as your browser, device, approximate location, and the page that referred you.</p>
-    <p>Where the law requires your consent, analytics cookies are set only if you accept them. If you decline, the site may still send limited measurements without cookies. You can change your choice at any time with “Cookie settings” at the bottom of any page. We do not use this website for advertising.</p>
-    <p>We count requests to download the app and its updates, including technical information such as the file requested, approximate location, and whether the request came from a browser or from the app’s update check.</p>
+    <p>Where the law requires your consent, analytics cookies are set only if you accept them. If you decline, the site may still send limited measurements without cookies. You can change your choice at any time with "Cookie settings" at the bottom of any page. We do not use this website for advertising.</p>
+    <p>We count requests to download the app and its updates, including technical information such as the file requested, approximate location, and whether the request came from a browser or from the app's update check.</p>
     <p>Like most websites, this website and its downloads are served by hosting providers that may process technical data, such as IP addresses and browser information, to deliver and secure the service.</p>
 
     <h2>Service providers</h2>

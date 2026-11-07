@@ -19,7 +19,7 @@ export const release = {
   version: "1.0.1",
   available: true,
   get downloadUrl() { return `https://downloads.tryyard.app/Yard-${this.version}.dmg`; },
-  requirements: "macOS 14 or later · Apple silicon and Intel",
+  requirements: "macOS 14 or later, on Apple silicon and Intel",
 };
 
 /** Shown as the "Last updated" date on the privacy, terms, and refund pages. */
