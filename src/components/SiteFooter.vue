@@ -1,6 +1,14 @@
-<script setup lang="ts">import { site } from "../data/site";</script>
+<script setup lang="ts">
+import { site } from "../data/site";
+import { analyticsEnabled, consentBarOpen, trackCta } from "../lib/analytics";
+
+const navClick = (event: MouseEvent) => {
+  const link = (event.target as HTMLElement).closest("a");
+  if (link) trackCta("nav", "footer", { label: link.textContent?.trim() });
+};
+</script>
 <template><footer class="site-footer"><div class="page-width footer-inner">
   <div class="footer-brand"><img src="/logo.png" alt="" width="28" height="28" /><div><strong>{{ site.name }}</strong><span>Native screenshots for macOS.</span></div></div>
-  <nav aria-label="Footer navigation"><a href="/#features">Features</a><a href="/#privacy">Privacy</a><RouterLink to="/support">Support</RouterLink></nav>
-  <div class="footer-meta"><nav aria-label="Legal"><RouterLink to="/privacy">Privacy Policy</RouterLink><RouterLink to="/terms">Terms</RouterLink><RouterLink to="/refunds">Refunds</RouterLink></nav><p>Made with care by <a :href="site.studio.url">{{ site.studio.name }}</a>.</p></div>
+  <nav aria-label="Footer navigation" @click="navClick"><a href="/#features">Features</a><a href="/#privacy">Privacy</a><RouterLink to="/support">Support</RouterLink></nav>
+  <div class="footer-meta"><nav aria-label="Legal"><RouterLink to="/privacy">Privacy Policy</RouterLink><RouterLink to="/terms">Terms</RouterLink><RouterLink to="/refunds">Refunds</RouterLink><button v-if="analyticsEnabled" type="button" class="footer-link-button" @click="consentBarOpen = true">Cookie settings</button></nav><p>Made with care by <a :href="site.studio.url">{{ site.studio.name }}</a>.</p></div>
 </div></footer></template>

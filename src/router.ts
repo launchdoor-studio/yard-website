@@ -9,6 +9,7 @@ export const router = createRouter({
     { path: "/privacy", name: "privacy", component: () => import("./pages/PrivacyPage.vue") },
     { path: "/terms", name: "terms", component: () => import("./pages/TermsPage.vue") },
     { path: "/refunds", name: "refunds", component: () => import("./pages/RefundPage.vue") },
+    { path: "/thanks", name: "thanks", component: () => import("./pages/ThanksPage.vue") },
     { path: "/:pathMatch(.*)*", redirect: "/" },
   ],
   scrollBehavior(to, _from, saved) {

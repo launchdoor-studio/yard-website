@@ -21,10 +21,13 @@ import { site } from "../data/site";
     <p>Purchases are processed by <a href="https://www.lemonsqueezy.com" rel="noopener">Lemon Squeezy</a>, our reseller and merchant of record, under the <a href="https://www.lemonsqueezy.com/privacy" rel="noopener">Lemon Squeezy Privacy Policy</a>. We receive order information such as your name, email address, country, and purchase details, which we use to provide licenses, support, and notices about your purchase. We do not receive your full payment card details, and we do not sell your personal information.</p>
 
     <h2>This website and downloads</h2>
-    <p>This website does not use analytics or advertising cookies. Like most websites, it and its downloads are served by hosting providers that may process technical data, such as IP addresses and browser information, to deliver and secure the service.</p>
+    <p>This website uses an analytics service to understand how visitors find and use it, for example which pages are viewed, which buttons are clicked, and whether a visit leads to a download or a purchase. The service may set cookies and collects technical information such as your browser, device, approximate location, and the page that referred you.</p>
+    <p>Where the law requires your consent, analytics cookies are set only if you accept them. If you decline, the site may still send limited measurements without cookies. You can change your choice at any time with “Cookie settings” at the bottom of any page. We do not use this website for advertising.</p>
+    <p>We count requests to download the app and its updates, including technical information such as the file requested, approximate location, and whether the request came from a browser or from the app’s update check.</p>
+    <p>Like most websites, this website and its downloads are served by hosting providers that may process technical data, such as IP addresses and browser information, to deliver and secure the service.</p>
 
     <h2>Service providers</h2>
-    <p>We use third-party providers for payments and licensing, website hosting, and file delivery. They process information only as needed to provide those services.</p>
+    <p>We use third-party providers for payments and licensing, website hosting, file delivery, and website analytics. They process information only as needed to provide those services.</p>
 
     <h2>Your rights</h2>
     <p>Depending on where you live, you may have the right to access, correct, or delete personal information we hold about you. Contact us at <a :href="`mailto:${site.contactEmail}`">{{ site.contactEmail }}</a>. We may retain some records where required by law, such as for tax purposes.</p>

@@ -23,7 +23,7 @@ export const release = {
 };
 
 /** Shown as the "Last updated" date on the privacy, terms, and refund pages. */
-export const legalUpdated = "October 28, 2026";
+export const legalUpdated = "November 7, 2026";
 
 export type Plan = {
   id: "personal" | "team";

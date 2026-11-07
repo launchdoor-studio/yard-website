@@ -203,3 +203,10 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .demo-reel.is-measuring .reel-editor, .demo-reel.is-measuring .reel-preview { transform: none !important; }
 
 .demo-section { padding-bottom: 0; }.demo-frame { margin-top: 48px; overflow: hidden; border-radius: 20px; background: #1b1310; box-shadow: 0 0 0 1px var(--line),0 40px 80px -40px rgba(0,0,0,.5); }.demo-frame video { display: block; width: 100%; height: auto; }
+
+/* Analytics consent (EU/UK/CH only) and the footer's "Cookie settings" link. */
+.consent-bar { position: fixed; left: 50%; bottom: 16px; z-index: 60; width: min(640px, calc(100% - 32px)); transform: translateX(-50%); display: flex; align-items: center; gap: 18px; padding: 14px 14px 14px 20px; border: 1px solid var(--line-strong); border-radius: 16px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: saturate(160%) blur(20px); box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); }
+.consent-bar p { flex: 1; margin: 0; color: var(--subtle); font-size: 13px; line-height: 1.5; }.consent-bar p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.consent-actions { display: flex; gap: 8px; flex: none; }.consent-actions .button { min-height: 38px; padding: 0 15px; border: 0; font-family: inherit; cursor: pointer; }.consent-decline { border: 1px solid var(--line-strong) !important; background: transparent; color: var(--text); }
+.footer-link-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: color .2s; }.footer-link-button:hover { color: var(--text); }
+@media (max-width: 560px) { .consent-bar { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; } .consent-actions .button { flex: 1; } }

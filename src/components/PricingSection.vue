@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { personalPlan, purchase, site, teamPlan } from "../data/site";
+import { trackCheckout, trackCta } from "../lib/analytics";
 
 const included = [
   "Every 1.x update, free",
@@ -36,7 +37,7 @@ const faqs = [
 </script>
 
 <template>
-  <section id="pricing" class="section page-width pricing-section">
+  <section id="pricing" class="section page-width pricing-section" data-section="pricing">
     <div class="pricing-heading"><p class="eyebrow">Pricing</p><h2>Buy it once.<br />Keep it forever.</h2><p>No subscription and no yearly renewal. Every 1.x update is included, however long 1.x lasts.</p></div>
 
     <div class="plan-grid">
@@ -45,7 +46,7 @@ const faqs = [
         <p class="plan-audience">{{ plan.audience }}</p>
         <div class="price-figure"><strong>${{ plan.price }}</strong><span>{{ purchase.currency }}<br />one time</span></div>
         <p class="plan-per-mac">${{ (plan.price / plan.macs).toFixed(2) }} per Mac</p>
-        <a v-if="plan.checkoutUrl" class="button button-primary pricing-cta" :href="plan.checkoutUrl">Buy {{ plan.name }}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg></a>
+        <a v-if="plan.checkoutUrl" class="button button-primary pricing-cta" :href="plan.checkoutUrl" @click="trackCheckout(plan, 'pricing')">Buy {{ plan.name }}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg></a>
         <span v-else class="button pricing-cta pricing-cta-soon" aria-disabled="true"><span class="status-dot" aria-hidden="true"></span>Coming soon</span>
         <ul><li v-for="item in included" :key="item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10 3.2 3.2 7.8-7.7" /></svg>{{ item }}</li></ul>
       </article>
@@ -58,10 +59,10 @@ const faqs = [
 
     <div class="student-strip">
       <div><strong>Student or teacher?</strong><span>Get {{ purchase.studentDiscount }}% off Personal (${{ studentPrice.toFixed(2) }}). Email us from your school address for a code.</span></div>
-      <a class="button student-button" :href="`mailto:${site.contactEmail}?subject=Yard%20student%20discount`">Request a code</a>
+      <a class="button student-button" :href="`mailto:${site.contactEmail}?subject=Yard%20student%20discount`" @click="trackCta('student_code', 'pricing')">Request a code</a>
     </div>
 
-    <div class="compare">
+    <div class="compare" data-section="compare">
       <h3>Yard and the built-in Screenshot tool</h3>
       <p>macOS already does the basics well. Here is what Yard adds today.</p>
       <div class="compare-table" role="table" aria-label="Yard compared with the macOS Screenshot tool">
@@ -76,10 +77,10 @@ const faqs = [
       </div>
     </div>
 
-    <div class="faq">
+    <div class="faq" data-section="faq">
       <h3>Questions</h3>
       <dl class="faq-grid"><div v-for="item in faqs" :key="item.q"><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div></dl>
-      <p class="faq-more">Lost your key? Find it in your <a :href="purchase.ordersUrl" rel="noopener">Lemon Squeezy orders</a>. Anything else: <a :href="`mailto:${site.contactEmail}`">{{ site.contactEmail }}</a>.</p>
+      <p class="faq-more">Lost your key? Find it in your <a :href="purchase.ordersUrl" rel="noopener" @click="trackCta('orders', 'faq')">Lemon Squeezy orders</a>. Anything else: <a :href="`mailto:${site.contactEmail}`" @click="trackCta('contact_email', 'faq')">{{ site.contactEmail }}</a>.</p>
     </div>
   </section>
 </template>
