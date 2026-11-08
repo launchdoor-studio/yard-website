@@ -81,7 +81,7 @@ export function track(name: string, params: Params = {}) {
   gtag("event", name, params);
 }
 
-const pageTitles: Record<string, string> = { support: "Support", privacy: "Privacy Policy", terms: "Terms", refunds: "Refunds", thanks: "Thanks" };
+const pageTitles: Record<string, string> = { support: "Support", changelog: "What's New", privacy: "Privacy Policy", terms: "Terms", refunds: "Refunds", thanks: "Thanks" };
 const homeTitle = document.title;
 
 /**

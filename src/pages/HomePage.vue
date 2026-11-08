@@ -57,7 +57,7 @@ const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding",
         <a v-else class="button button-primary" href="#features">See what's inside<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg></a>
         <span class="one-time-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 3.7-2.5 6.7-6 8.3-3.5-1.6-6-4.6-6-8.3V5l6-2.5Z" /><path d="m7.5 10 1.6 1.6 3.6-3.7" /></svg>Buy once. Own forever.</span>
       </div>
-      <p v-if="release.available" class="download-note reveal reveal-4">Version {{ release.version }} for {{ release.requirements }}</p>
+      <p v-if="release.available" class="download-note reveal reveal-4">Version {{ release.version }} for {{ release.requirements }}. <RouterLink to="/changelog">What's new</RouterLink></p>
     </div>
 
     <div class="product-stage page-width reveal reveal-5">
