@@ -1,4 +1,4 @@
-import { createApp } from "vue";
+import { createApp, createSSRApp } from "vue";
 import App from "./App.vue";
 import { router } from "./router";
 import { initAnalytics, setPageTitle } from "./lib/analytics";
@@ -9,4 +9,8 @@ setPageTitle(router.resolve(location.pathname));
 initAnalytics();
 router.beforeResolve((to) => setPageTitle(to));
 
-createApp(App).use(router).mount("#app");
+// Built pages arrive pre-rendered (scripts/prerender.mjs), so the app takes over that HTML instead
+// of drawing it again. The dev server serves an empty #app and renders from scratch.
+const prerendered = Boolean(document.getElementById("app")?.firstElementChild);
+const app = (prerendered ? createSSRApp : createApp)(App).use(router);
+void router.isReady().then(() => app.mount("#app"));

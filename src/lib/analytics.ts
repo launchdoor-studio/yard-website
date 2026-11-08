@@ -6,6 +6,7 @@
 // in marketing/ANALYTICS.md; keep the two in step.
 import { ref } from "vue";
 import { release, type Plan, purchase } from "../data/site";
+import { pageByName } from "../data/seo";
 
 type Params = Record<string, unknown>;
 declare global {
@@ -81,16 +82,14 @@ export function track(name: string, params: Params = {}) {
   gtag("event", name, params);
 }
 
-const pageTitles: Record<string, string> = { support: "Support", changelog: "What's New", privacy: "Privacy Policy", terms: "Terms", refunds: "Refunds", thanks: "Thanks" };
-const homeTitle = document.title;
 
 /**
  * Gives each route its own document title, which GA reports as the page title. Call it before the
  * URL changes (router.beforeResolve), so GA's history-change page_view picks up the new title.
  */
 export function setPageTitle(to: { name?: unknown }) {
-  const title = pageTitles[String(to.name)];
-  document.title = title ? `Yard: ${title}` : homeTitle;
+  const page = pageByName(to.name) ?? pageByName("home");
+  if (page) document.title = page.title;
 }
 
 // ── Typed helpers for the events the funnel depends on ──────────────────────────────────────
