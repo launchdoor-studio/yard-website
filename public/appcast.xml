@@ -3,6 +3,24 @@
     <channel>
         <title>Yard</title>
         <item>
+            <title>1.0.2</title>
+            <pubDate>Sun, 08 Nov 2026 20:25:15 +0530</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>Yard 1.0.2</h2>
+<p>A smoother first launch.</p>
+<ul>
+  <li><strong>One permission prompt.</strong> The first time you take a screenshot, Yard now shows only the macOS Screen Recording prompt, instead of also opening System Settings behind it.</li>
+</ul>
+]]></description>
+            <enclosure url="https://downloads.tryyard.app/Yard-1.0.2.dmg" length="3198740" type="application/octet-stream" sparkle:edSignature="H9LgTB7hp3fvHEe2M6vaHoAiPdGHKSu4HZRnaIW9jz9UgeCPGeHDiGyXfzmUgxx0CxPl39AUpX5ZM7shaZDKAA=="/>
+            <sparkle:deltas>
+                <enclosure url="https://downloads.tryyard.app/Yard3-2.delta" sparkle:deltaFrom="2" length="68078" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="/WzHv0Or5nmEL7+wpjao1DwnsVffRnfQtnVx3TwQiL9Ks43FaZiTTFRJ0R/deQyd/tpqtuGYBkQT2RekJH6IBQ=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard3-1.delta" sparkle:deltaFrom="1" length="218190" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="0ibiZBF7fcMjb3fddPcXdSmgS96a3pAgBpwpAP01I6M8GCdjHWI1Kx3Oxe/f/WmZneo5X0SMAiZAgtlz8dDlDw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.0.1</title>
             <pubDate>Wed, 04 Nov 2026 15:15:16 +0530</pubDate>
             <sparkle:version>2</sparkle:version>
