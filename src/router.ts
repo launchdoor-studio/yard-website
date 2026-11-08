@@ -11,7 +11,7 @@ export const createAppRouter = (history: RouterHistory) => createRouter({
     { path: "/refunds", name: "refunds", component: () => import("./pages/RefundPage.vue") },
     { path: "/changelog", name: "changelog", component: () => import("./pages/ChangelogPage.vue") },
     { path: "/thanks", name: "thanks", component: () => import("./pages/ThanksPage.vue") },
-    { path: "/:pathMatch(.*)*", redirect: "/" },
+    { path: "/:pathMatch(.*)*", name: "notfound", component: () => import("./pages/NotFoundPage.vue") },
   ],
   scrollBehavior(to, _from, saved) {
     if (saved) return saved;

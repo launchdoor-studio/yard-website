@@ -71,6 +71,14 @@ export const pages: PageMeta[] = [
     description: "Thanks for buying Yard. Your license key is on its way by email.",
     noindex: true,
   },
+  {
+    // Written as 404.html; Vercel serves it for any unknown URL.
+    name: "notfound",
+    path: "/404",
+    title: "Yard: Page Not Found",
+    description: "This page isn't here. Yard is a native screenshot app for Mac.",
+    noindex: true,
+  },
 ];
 
 export const pageByName = (name: unknown) => pages.find((page) => page.name === name);

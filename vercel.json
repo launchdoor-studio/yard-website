@@ -21,11 +21,5 @@
       "destination": "/?utm_source=x&utm_medium=social&utm_content=:content",
       "permanent": false
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
   ]
 }
