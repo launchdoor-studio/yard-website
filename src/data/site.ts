@@ -16,7 +16,7 @@ export const site = {
  * links to a missing file.
  */
 export const release = {
-  version: "1.0.2",
+  version: "1.1.0",
   available: true,
   get downloadUrl() { return `https://downloads.tryyard.app/Yard-${this.version}.dmg`; },
   requirements: "macOS 14 or later, on Apple silicon and Intel",

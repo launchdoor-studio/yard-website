@@ -41,7 +41,7 @@ const features = [
   { icon: "sparkle", title: "Windows that look right", body: "Window captures keep their rounded corners and the native macOS shadow, or drop it." },
 ];
 
-const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding", "Screenshot history"];
+const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding"];
 
 </script>
 
@@ -106,7 +106,7 @@ const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding",
         <PreviewMock hovered :progress="0.8" />
       </div>
     </div>
-    <div class="capture-copy"><p class="eyebrow">Right where you left it</p><h2>Every capture,<br />one click from done.</h2><p>By default, each screenshot lands as a small card in the corner of your screen. Point at it to copy or save, click it to edit, or drag it straight into Slack, Mail, or Finder. Take a few in a row and they stack up. Each one tucks itself away after 5, 10, or 30 seconds, or stays until you dismiss it.</p></div>
+    <div class="capture-copy"><p class="eyebrow">Right where you left it</p><h2>Every capture,<br />one click from done.</h2><p>By default, each screenshot lands as a small card in the corner of your screen. Point at it to copy or save, click it to edit, or drag it straight into Slack, Mail, or Finder. Take a few in a row and they stack up. Each one tucks itself away after 5, 10, or 30 seconds, or stays until you dismiss it. Missed one? Press ⌥⇧⌘H to see everything from the last day and bring it back.</p></div>
   </section>
 
   <section id="privacy" class="section page-width" data-section="privacy">

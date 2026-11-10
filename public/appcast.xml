@@ -3,6 +3,28 @@
     <channel>
         <title>Yard</title>
         <item>
+            <title>1.1.0</title>
+            <pubDate>Tue, 10 Nov 2026 16:00:18 +0530</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>Yard 1.1.0</h2>
+<p>Get a capture back after it slides away.</p>
+<ul>
+  <li><strong>Recent Captures.</strong> Press ⌥⇧⌘H, or choose Recent Captures… from the Yard icon in the menu bar, to see everything you captured in the last day as large previews, newest first. Pick one to bring its card back, or drag it straight into another app. Captures you copied or saved automatically are there too.</li>
+  <li><strong>Restore Last Capture.</strong> One click brings back the last capture that left the screen.</li>
+  <li><strong>Your shortcuts.</strong> Change or remove ⌥⇧⌘H in Settings → Capture, and add one for Restore Last Capture if you like.</li>
+  <li>Captures stay on your Mac for a day, as before. Delete one to remove it straight away, or choose Clear All.</li>
+</ul>
+]]></description>
+            <enclosure url="https://downloads.tryyard.app/Yard-1.1.0.dmg" length="3332619" type="application/octet-stream" sparkle:edSignature="owCSynPDklSk/nkMsIb+AdIE1RbemXNUattuqfwIKS8wZy3Za6xfhOOyFvfgWUFcyXoz41lHhc1/gjF2uY4NAg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://downloads.tryyard.app/Yard4-3.delta" sparkle:deltaFrom="3" length="258570" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="GgqS7KNxLOA+at7TlB+/MzkFEkVzswKvakJFVW/wrjUnIrL85DVecNkqUeFuifQWZ2dh3dvBfcNiBXsOozMCAA=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard4-2.delta" sparkle:deltaFrom="2" length="257882" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="EDqvAbm7x8WC4JE19lErLfPxh7orNogP1/gop3FKX/c3Vunj+O9Qd4+fMp0tCYUodRe3ZiYGKwddKJc2mr22DA=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard4-1.delta" sparkle:deltaFrom="1" length="343950" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="ThdVqVJHGF04UPuY62CUTGk/hxRtdacx82dOf7o7693GSLcNKFNjcsST2lbIk0FHcDp5YJ8jNkyhsAm09cu2Ag=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.0.2</title>
             <pubDate>Sun, 08 Nov 2026 20:25:15 +0530</pubDate>
             <sparkle:version>3</sparkle:version>
@@ -42,27 +64,6 @@
             <sparkle:deltas>
                 <enclosure url="https://downloads.tryyard.app/Yard2-1.delta" sparkle:deltaFrom="1" length="216902" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="DTHWKiwX039weyYaRXRV5c9kvPMTGDXDDDCw7hlS/s1x4eysXgp1YsK9e/YFIeS/MlznioAJ9KJPUNOafAQ0Aw=="/>
             </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.0.0</title>
-            <pubDate>Wed, 04 Nov 2026 14:14:27 +0530</pubDate>
-            <sparkle:version>1</sparkle:version>
-            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Yard 1.0</h2>
-<p>The first release of Yard, a native screenshot tool for macOS.</p>
-<ul>
-  <li><strong>Capture</strong> an area, a window, the display under the pointer, or every display in one image. Defaults are ⇧⌘4, ⇧⌘5, and ⇧⌘3, and you can change them in Settings.</li>
-  <li><strong>Choose what happens next</strong> for each kind of capture: open the floating preview, copy to the clipboard, or save automatically.</li>
-  <li><strong>Floating preview</strong> to copy, save, edit, or delete. It stays for 5, 10, or 30 seconds, or until you close it.</li>
-  <li><strong>Editor</strong> with crop, arrows, boxes, and text.</li>
-  <li><strong>Window captures</strong> keep their rounded corners, with or without the macOS shadow.</li>
-  <li><strong>PNG or JPEG</strong>, with adjustable JPEG quality.</li>
-  <li>Works offline. Yard only goes online to check your license and look for updates.</li>
-</ul>
-<p>Requires macOS 14 or later, on Apple silicon or Intel.</p>
-]]></description>
-            <enclosure url="https://downloads.tryyard.app/Yard-1.0.0.dmg" length="3132373" type="application/octet-stream" sparkle:edSignature="GBn6sm25yJ57cxI9dJyqUvQXmKLD46a4R8jUwdc2/mWymZ/YtFWhRlWNieTkcKZ5v0dzQ91w7Kam9902OPu+Dg=="/>
         </item>
     </channel>
 </rss>

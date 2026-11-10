@@ -91,6 +91,7 @@ export const featureList = [
   "Default shortcuts ⇧⌘4 (area), ⇧⌘5 (window), and ⇧⌘3 (display); all can be changed",
   "Floating preview card in a corner of the screen: copy, save, drag into another app, edit, or delete",
   "Several captures stack as separate cards, up to five; swipe a card away with two fingers",
+  "Recent Captures (⌥⇧⌘H): browse the last day's captures as large previews and bring any of them back, or restore the last one from the menu bar",
   "Editor with crop, arrows, boxes, and text",
   "Window captures keep their rounded corners, with or without the macOS shadow",
   "Per-shortcut action: open the preview, copy to the clipboard, or save automatically",
@@ -186,7 +187,7 @@ ${featureList.map((item) => `- ${item}`).join("\n")}
 
 ## Not available yet
 
-Blur, redaction, backgrounds and padding, screenshot history, and cloud share links are not in ${site.name} today.
+Blur, redaction, backgrounds and padding, and cloud share links are not in ${site.name} today. Recent Captures covers the last day only; there is no longer-term screenshot history.
 
 ## FAQ
 
