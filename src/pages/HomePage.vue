@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { release, site } from "../data/site";
+import { highlight, release } from "../data/site";
 import PricingSection from "../components/PricingSection.vue";
 import { track, trackDownload } from "../lib/analytics";
 import { useSectionTracking } from "../lib/useSectionTracking";
@@ -8,9 +8,10 @@ import demoVideo from "../assets/demo/yard-demo.mp4";
 import demoPoster from "../assets/demo/yard-demo-poster.jpg";
 import CaptureDemo from "../components/mock/CaptureDemo.vue";
 import EditorMock from "../components/mock/EditorMock.vue";
+import StackReel from "../components/mock/StackReel.vue";
 import PreviewMock from "../components/mock/PreviewMock.vue";
-import stackPhoto from "../assets/mock/photo-3.jpg";
-import stackWallpaper from "../assets/mock/wallpaper.jpg";
+import stackPhotoA from "../assets/mock/photo-5.jpg";
+import stackPhotoB from "../assets/mock/photo-3.jpg";
 
 const activeMode = ref<"area" | "window" | "display">("area");
 useSectionTracking();
@@ -35,10 +36,10 @@ const captureModes = [
 const activeHint = computed(() => captureModes.find((mode) => mode.id === activeMode.value)!.hint);
 
 const features = [
-  { icon: "capture", title: "Capture in an instant", body: "Grab an area, a window, one display, or all of them at once, from a shortcut or the menu bar." },
-  { icon: "preview", title: "Keep your flow", body: "A quiet floating preview lets you copy, drag, save, or edit without breaking focus." },
+  { icon: "capture", title: "Capture in an instant", body: "Grab an area, a window with its rounded corners, one display, or all of them, from a shortcut or the menu bar." },
+  { icon: "preview", title: "Keep your flow", body: "Each capture waits as a card in the corner. Copy, drag, save, or edit it without breaking focus." },
+  { icon: "history", title: "Never lose one", body: "Swiped one away too soon? Press ⌥⇧⌘H to see the last day's captures and bring any of them back.", isNew: true },
   { icon: "edit", title: "Say what matters", body: "Crop, then add arrows, boxes, and text in a lightweight native editor." },
-  { icon: "sparkle", title: "Windows that look right", body: "Window captures keep their rounded corners and the native macOS shadow, or drop it." },
 ];
 
 const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding"];
@@ -49,9 +50,10 @@ const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding"]
   <section class="hero-shell" data-section="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-copy page-width">
-      <div class="availability-pill reveal reveal-1"><span class="status-dot" aria-hidden="true"></span>Native for macOS, {{ release.available ? "available now" : "coming soon" }}</div>
-      <h1 class="reveal reveal-2">Screenshots,<br /><span>the Mac way.</span></h1>
-      <p class="hero-lede reveal reveal-3">{{ site.description }}</p>
+      <RouterLink v-if="release.available && highlight" class="availability-pill news-pill reveal reveal-1" :to="highlight.href"><span class="news-tag">New</span>{{ highlight.text }}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 12.5 10l-5 5" /></svg></RouterLink>
+      <div v-else class="availability-pill reveal reveal-1"><span class="status-dot" aria-hidden="true"></span>Native for macOS, {{ release.available ? "available now" : "coming soon" }}</div>
+      <h1 class="reveal reveal-2">Screenshots that<br /><span>wait for you.</span></h1>
+      <p class="hero-lede reveal reveal-3">Press ⇧⌘4 and your capture waits in the corner, ready to copy, drag, or mark up. Take a few and they stack. Missed one? Everything from the last day is one shortcut away.</p>
       <div class="hero-actions reveal reveal-4">
         <a v-if="release.available" class="button button-primary" :href="release.downloadUrl" download @click="trackDownload('hero')">Download for Mac<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9m-4-4 4 4 4-4M4.5 16h11" /></svg></a>
         <a v-else class="button button-primary" href="#features">See what's inside<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg></a>
@@ -62,6 +64,12 @@ const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding"]
 
     <div class="product-stage page-width reveal reveal-5">
       <div class="stage-desktop"><EditorMock /></div>
+      <!-- Captures arriving in the corner of the screen, newest at the bottom. -->
+      <div class="hero-stack" aria-hidden="true">
+        <PreviewMock size-label="960 × 640" :progress="0.3"><img :src="stackPhotoA" alt="" /></PreviewMock>
+        <PreviewMock size-label="1440 × 960" :progress="0.55"><img :src="stackPhotoB" alt="" /></PreviewMock>
+        <PreviewMock size-label="1672 × 941" :progress="0.85" />
+      </div>
     </div>
   </section>
 
@@ -79,9 +87,10 @@ const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding"]
         <div class="feature-icon">
           <svg v-if="feature.icon === 'capture'" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /><rect x="7" y="7" width="10" height="10" rx="2" /></svg>
           <svg v-else-if="feature.icon === 'preview'" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="3" /><path d="m7 15 3-3 2.5 2.5L15 12l3 3M8 8.5h.01" /></svg>
+          <svg v-else-if="feature.icon === 'history'" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8" /><path d="M12 7.5V12l3 2" /></svg>
           <svg v-else-if="feature.icon === 'edit'" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 18.2 5.3a2 2 0 0 1 2.8 2.8L6.8 22.3 3.5 23l.5-3.5Z" /><path d="m15.5 8 2.8 2.8" /></svg>
           <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3ZM5.5 13l.8 2.7 2.7.8-2.7.8-.8 2.7-.8-2.7-2.7-.8 2.7-.8.8-2.7ZM18 14l.7 2.3 2.3.7-2.3.7L18 20l-.7-2.3L15 17l2.3-.7L18 14Z" /></svg>
-        </div><h3>{{ feature.title }}</h3><p>{{ feature.body }}</p>
+        </div><h3>{{ feature.title }}<span v-if="feature.isNew" class="feature-new">New</span></h3><p>{{ feature.body }}</p>
       </article>
     </div>
     <div class="roadmap-row"><span>Coming next</span><ul><li v-for="item in roadmap" :key="item">{{ item }}</li></ul></div>
@@ -99,13 +108,7 @@ const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding"]
   </section>
 
   <section class="section page-width preview-section" data-section="preview">
-    <div class="preview-stage">
-      <div class="preview-stack">
-        <PreviewMock size-label="960 × 640" :progress="0.18"><img :src="stackPhoto" alt="" width="480" height="320" /></PreviewMock>
-        <PreviewMock size-label="1672 × 941" :progress="0.46"><img :src="stackWallpaper" alt="" width="1672" height="941" /></PreviewMock>
-        <PreviewMock hovered :progress="0.8" />
-      </div>
-    </div>
+    <StackReel />
     <div class="capture-copy"><p class="eyebrow">Right where you left it</p><h2>Every capture,<br />one click from done.</h2><p>By default, each screenshot lands as a small card in the corner of your screen. Point at it to copy or save, click it to edit, or drag it straight into Slack, Mail, or Finder. Take a few in a row and they stack up. Each one tucks itself away after 5, 10, or 30 seconds, or stays until you dismiss it. Missed one? Press ⌥⇧⌘H to see everything from the last day and bring it back.</p></div>
   </section>
 

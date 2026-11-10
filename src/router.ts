@@ -15,7 +15,11 @@ export const createAppRouter = (history: RouterHistory) => createRouter({
   ],
   scrollBehavior(to, _from, saved) {
     if (saved) return saved;
-    if (to.hash) return { el: to.hash, behavior: "smooth" };
+    // By id, since release anchors like #v1.1.0 aren't valid CSS selectors.
+    if (to.hash) {
+      const el = document.getElementById(decodeURIComponent(to.hash.slice(1)));
+      return el ? { el, behavior: "smooth" } : { top: 0 };
+    }
     return { top: 0 };
   },
 });
