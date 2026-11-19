@@ -247,6 +247,6 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .hero-stack .mock-preview { animation: hero-card-in .6s cubic-bezier(.2,.9,.25,1.15) both; transform-origin: 100% 100%; }
 .hero-stack .mock-preview:nth-child(1) { animation-delay: .7s; }.hero-stack .mock-preview:nth-child(2) { animation-delay: 1.05s; }.hero-stack .mock-preview:nth-child(3) { animation-delay: 1.4s; }
 @keyframes hero-card-in { from { opacity: 0; transform: translateY(1.2em) scale(.88); } to { opacity: 1; transform: none; } }
-@media (max-width: 620px) { .hero-stack { bottom: calc(72px + 10px); right: 8px; --hero-card: 5px; font-size: 5px; } }
+@media (max-width: 620px) { .hero-stack { bottom: calc(72px + 70px); right: 10px; font-size: 3.6px; } .hero-stack .mock-preview:nth-child(1) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-stack .mock-preview { animation: none; } }
 .feature-new { margin-left: 8px; padding: 2px 7px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: #d98d0d; font-size: 11px; font-weight: 700; vertical-align: 2px; letter-spacing: .02em; }
