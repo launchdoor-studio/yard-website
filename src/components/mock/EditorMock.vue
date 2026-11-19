@@ -3,7 +3,7 @@
 // Props let the demo reel drive it; the defaults are the hero's still frame.
 import { computed } from "vue";
 
-type Tool = "select" | "crop" | "arrow" | "rectangle" | "text";
+type Tool = "select" | "crop" | "arrow" | "rectangle" | "redact" | "blur" | "pixelate" | "text";
 const props = withDefaults(defineProps<{ tool?: Tool; canUndo?: boolean; copied?: boolean; sizeLabel?: string }>(), {
   tool: "select",
   canUndo: false,
@@ -17,6 +17,9 @@ const hints: Record<Tool, string> = {
   crop: "Drag over the area to keep",
   arrow: "Drag to draw an arrow",
   rectangle: "Drag to draw a rectangle",
+  redact: "Drag over anything private. It's covered with solid pixels, not blurred",
+  blur: "Drag to blur. It obscures but doesn't erase, so use Redact for secrets",
+  pixelate: "Drag to pixelate. It obscures but doesn't erase, so use Redact for secrets",
   text: "Click where text should begin",
 };
 const hint = computed(() => hints[props.tool]);
@@ -46,10 +49,14 @@ const arrowPath = [
       <span :class="['me-btn', { 'is-active': tool === 'crop' }]" title="Crop" data-target="tool-crop"><svg viewBox="0 0 16 16"><path d="M4.5 1.5v9.5a.5.5 0 0 0 .5.5h9.5M1.5 4.5H11a.5.5 0 0 1 .5.5v9.5" /></svg></span>
       <span :class="['me-btn', { 'is-active': tool === 'arrow' }]" title="Arrow" data-target="tool-arrow"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg></span>
       <span :class="['me-btn', { 'is-active': tool === 'rectangle' }]" title="Rectangle" data-target="tool-rectangle"><svg viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.2" /></svg></span>
+      <span :class="['me-btn', { 'is-active': tool === 'redact' }]" title="Redact" data-target="tool-redact"><svg viewBox="0 0 16 16"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z" /><circle cx="8" cy="8" r="2" /><path d="M2.5 2.5l11 11" /></svg></span>
+      <span :class="['me-btn', { 'is-active': tool === 'blur' }]" title="Blur" data-target="tool-blur"><svg viewBox="0 0 16 16"><path class="solid" d="M8 1.8V14.5a4.6 4.6 0 0 1-4.6-4.6C3.4 7 8 1.8 8 1.8Z" /><path d="M8 1.8s4.6 5.2 4.6 8.1A4.6 4.6 0 0 1 8 14.5 4.6 4.6 0 0 1 3.4 9.9C3.4 7 8 1.8 8 1.8Z" /></svg></span>
+      <span :class="['me-btn', { 'is-active': tool === 'pixelate' }]" title="Pixelate" data-target="tool-pixelate"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1.5" /><path d="M6 2v12M10 2v12M2 6h12M2 10h12" /></svg></span>
       <span :class="['me-btn me-text', { 'is-active': tool === 'text' }]" title="Text" data-target="tool-text">Aa</span>
       <span class="me-divider"></span>
       <span :class="['me-btn', { 'is-disabled': !canUndo }]" title="Undo"><svg viewBox="0 0 16 16"><path d="M5.5 3 2.5 6l3 3M2.5 6h7a4 4 0 0 1 0 8H8" /></svg></span>
       <span class="me-btn is-disabled" title="Redo"><svg viewBox="0 0 16 16"><path d="m10.5 3 3 3-3 3M13.5 6h-7a4 4 0 0 0 0 8H8" /></svg></span>
+      <span class="me-btn is-disabled" title="Delete selection"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.2a1 1 0 0 0 1 .8h4.6a1 1 0 0 0 1-.8L12 4M6.8 6.5v5M9.2 6.5v5" /></svg></span>
       <span class="me-divider"></span>
       <span class="me-colors"><i v-for="(color, i) in palette" :key="color" :class="{ 'is-selected': i === 0 }" :style="{ background: color }"></i></span>
       <span class="me-popup">Medium<svg viewBox="0 0 10 14"><path d="m2.5 5 2.5-2.5L7.5 5M2.5 9l2.5 2.5L7.5 9" /></svg></span>

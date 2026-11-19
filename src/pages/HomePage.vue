@@ -9,6 +9,7 @@ import demoPoster from "../assets/demo/yard-demo-poster.jpg";
 import CaptureDemo from "../components/mock/CaptureDemo.vue";
 import EditorMock from "../components/mock/EditorMock.vue";
 import StackReel from "../components/mock/StackReel.vue";
+import RedactReel from "../components/mock/RedactReel.vue";
 import PreviewMock from "../components/mock/PreviewMock.vue";
 import stackPhotoA from "../assets/mock/photo-5.jpg";
 import stackPhotoB from "../assets/mock/photo-3.jpg";
@@ -112,13 +113,18 @@ const roadmap = ["Backgrounds & padding"];
     <div class="capture-copy"><p class="eyebrow">Right where you left it</p><h2>Every capture,<br />one click from done.</h2><p>By default, each screenshot lands as a small card in the corner of your screen. Point at it to copy or save, click it to edit, or drag it straight into Slack, Mail, or Finder. Take a few in a row and they stack up. Each one tucks itself away after 5, 10, or 30 seconds, or stays until you dismiss it. Missed one? Press ⌥⇧⌘H to see everything from the last day and bring it back.</p></div>
   </section>
 
+  <section class="section page-width preview-section redact-section" data-section="redact">
+    <div class="capture-copy"><p class="eyebrow">Hide what's private</p><h2>Redacted means<br />actually gone.</h2><p>Drag over an API key, an email, or a password and Yard covers it with a solid block. When you copy or save, the pixels underneath are replaced, so what was there isn't in the image at all. Blur and pixelate are there too, for anything that only needs softening. They obscure rather than erase, and Yard tells you so.</p></div>
+    <RedactReel />
+  </section>
+
   <section id="privacy" class="section page-width" data-section="privacy">
     <div class="privacy-card">
-      <div class="privacy-copy"><div class="privacy-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="4" /><path d="M9 12V9a5 5 0 0 1 10 0v3M14 17v3" /></svg></div><p class="eyebrow">Private by default</p><h2>Your screenshots are<br />not our business.</h2><p>Everything happens on your Mac. No accounts, no uploads, no telemetry in the app, and no cloud dependency.</p></div>
+      <div class="privacy-copy"><div class="privacy-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="4" /><path d="M9 12V9a5 5 0 0 1 10 0v3M14 17v3" /></svg></div><p class="eyebrow">Private by default</p><h2>Your screenshots<br />stay yours.</h2><p>Everything happens on your Mac. No accounts, no uploads, no telemetry in the app, and no cloud dependency.</p></div>
       <div class="privacy-list">
         <div><svg viewBox="0 0 20 20"><path d="m4.5 10 3.2 3.2 7.8-7.7" /></svg><span><strong>100% local processing</strong><small>Your captures never leave your Mac.</small></span></div>
         <div><svg viewBox="0 0 20 20"><path d="m4.5 10 3.2 3.2 7.8-7.7" /></svg><span><strong>No account required</strong><small>Install it and get straight to work.</small></span></div>
-        <div><svg viewBox="0 0 20 20"><path d="m4.5 10 3.2 3.2 7.8-7.7" /></svg><span><strong>No telemetry</strong><small>What you capture stays yours alone.</small></span></div>
+        <div><svg viewBox="0 0 20 20"><path d="m4.5 10 3.2 3.2 7.8-7.7" /></svg><span><strong>No telemetry</strong><small>Yard doesn't report how you use it.</small></span></div>
       </div>
     </div>
   </section>

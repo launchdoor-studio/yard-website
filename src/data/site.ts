@@ -1,5 +1,5 @@
 /** The newest feature, linked from the hero badge. Update it with each release that adds something worth showing. */
-export const highlight: { text: string; href: string } | null = { text: "Recent Captures, one shortcut away", href: "/changelog#v1.1.0" };
+export const highlight: { text: string; href: string } | null = { text: "Redact, blur, and pixelate are here", href: "/changelog#v1.2.0" };
 
 export const site = {
   name: "Yard",
