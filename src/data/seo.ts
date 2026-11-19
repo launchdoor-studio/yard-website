@@ -93,6 +93,8 @@ export const featureList = [
   "Several captures stack as separate cards, up to five; swipe a card away with two fingers",
   "Recent Captures (⌥⇧⌘H): browse the last day's captures as large previews and bring any of them back, or restore the last one from the menu bar",
   "Editor with crop, arrows, boxes, and text",
+  "Secure redaction: solid covers that replace the pixels underneath in the exported image, so the original content is not in the file",
+  "Blur and pixelate for obscuring parts of a capture (they obscure rather than erase; redaction is the secure option)",
   "Window captures keep their rounded corners, with or without the macOS shadow",
   "Per-shortcut action: open the preview, copy to the clipboard, or save automatically",
   "PNG or JPEG at full Retina resolution",
@@ -187,7 +189,7 @@ ${featureList.map((item) => `- ${item}`).join("\n")}
 
 ## Not available yet
 
-Blur, redaction, backgrounds and padding, and cloud share links are not in ${site.name} today. Recent Captures covers the last day only; there is no longer-term screenshot history.
+Backgrounds and padding, and cloud share links, are not in ${site.name} today. Recent Captures covers the last day only; there is no longer-term screenshot history.
 
 ## FAQ
 

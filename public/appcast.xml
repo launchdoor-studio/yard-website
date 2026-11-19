@@ -3,6 +3,29 @@
     <channel>
         <title>Yard</title>
         <item>
+            <title>1.2.0</title>
+            <pubDate>Thu, 19 Nov 2026 22:12:32 +0530</pubDate>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>Yard 1.2.0</h2>
+<p>Hide what shouldn't be in a screenshot.</p>
+<ul>
+  <li><strong>Redact.</strong> Drag over a password, an email, or a name to cover it with a solid block. The pixels underneath are replaced when you copy or save, so the original isn't in the image at all.</li>
+  <li><strong>Blur and Pixelate.</strong> Soften or block out part of a capture. They obscure rather than erase, so use Redact for anything secret.</li>
+  <li>Redactions always stay on top of blur and pixelate, and arrows and text you add stay on top of everything.</li>
+  <li><strong>Delete works.</strong> Press Delete, or click the new trash button, to remove the selected arrow, box, text, or redaction.</li>
+</ul>
+]]></description>
+            <enclosure url="https://downloads.tryyard.app/Yard-1.2.0.dmg" length="3357644" type="application/octet-stream" sparkle:edSignature="HGuayhl/lQhRAy6x7Ttem6t0/8KfI+ksqqmENZBLtphpVc/9+V7EWqEpI+uE5sL/fgviSZfOPfHuenJHFc/CBQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://downloads.tryyard.app/Yard5-4.delta" sparkle:deltaFrom="4" length="159586" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="XPvQcS2KSTE3ShM4UOiY/oS34xCthjJxdJVdrhAW4DHjCtdva+xTK6f2rk1aJTB0+A0Y6dhKEYhdOHA/lKJlBA=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard5-3.delta" sparkle:deltaFrom="3" length="297654" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="tQfFwzh8ll8BgV/Sgryg2fN8LdpgC0gvBVTtC8d2QCTwJNiWfcOFb4eXcN2AMAJtZh/CjBV8/GlO4ME/TAegAw=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard5-2.delta" sparkle:deltaFrom="2" length="298578" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="V9CFehvCwTnoV8icNObzQ6XVIQ8IpAFI0ES8Ycw/w+e/lHgkrEXvq/vRoSEmPk6YovX+HBMfZzOkoSYDOI/RAg=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard5-1.delta" sparkle:deltaFrom="1" length="379210" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="EnpJfQFtekq2gJZ8YzLYPR3AM6rQip3akHYF36uymLnq9ORy6DjdUNn8RnCqsgyRXgKm9dcmRAqCNpT+wI9qDQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.1.0</title>
             <pubDate>Tue, 10 Nov 2026 16:00:18 +0530</pubDate>
             <sparkle:version>4</sparkle:version>
@@ -40,29 +63,6 @@
             <sparkle:deltas>
                 <enclosure url="https://downloads.tryyard.app/Yard3-2.delta" sparkle:deltaFrom="2" length="68078" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="/WzHv0Or5nmEL7+wpjao1DwnsVffRnfQtnVx3TwQiL9Ks43FaZiTTFRJ0R/deQyd/tpqtuGYBkQT2RekJH6IBQ=="/>
                 <enclosure url="https://downloads.tryyard.app/Yard3-1.delta" sparkle:deltaFrom="1" length="218190" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="0ibiZBF7fcMjb3fddPcXdSmgS96a3pAgBpwpAP01I6M8GCdjHWI1Kx3Oxe/f/WmZneo5X0SMAiZAgtlz8dDlDw=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.0.1</title>
-            <pubDate>Wed, 04 Nov 2026 15:15:16 +0530</pubDate>
-            <sparkle:version>2</sparkle:version>
-            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Yard 1.0.1</h2>
-<p>A new floating preview and sharper captures.</p>
-<ul>
-  <li><strong>Redesigned preview.</strong> Each capture appears as a small card in the corner. Point at it to copy or save, click it to edit, or drag it into another app.</li>
-  <li><strong>Previews stack.</strong> Take several captures in a row and each keeps its own card, up to five at once.</li>
-  <li><strong>Swipe to dismiss.</strong> Swipe a card toward the screen edge with two fingers on the trackpad to close it.</li>
-  <li><strong>Choose the corner.</strong> A new Preview position setting puts previews in any corner of the screen.</li>
-  <li><strong>Pauses while you look.</strong> The countdown stops while the pointer is over a card or the save dialog is open, and a thin line shows the time left.</li>
-  <li><strong>Sharper captures.</strong> Full-screen captures now use your display’s full Retina resolution, area selections line up with screen pixels, and the editor no longer enlarges small captures.</li>
-  <li><strong>Right size everywhere.</strong> Saved and copied screenshots keep their Retina resolution, so they open and paste at the size they were on screen.</li>
-</ul>
-]]></description>
-            <enclosure url="https://downloads.tryyard.app/Yard-1.0.1.dmg" length="3198438" type="application/octet-stream" sparkle:edSignature="djwdisVupEcmlIGm04AcJ6CUZTpxI31XGF/aGwLdW2e+VUQVs+vHZQZprbVph64kczA81QrduMq5UThSxwT/CA=="/>
-            <sparkle:deltas>
-                <enclosure url="https://downloads.tryyard.app/Yard2-1.delta" sparkle:deltaFrom="1" length="216902" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="DTHWKiwX039weyYaRXRV5c9kvPMTGDXDDDCw7hlS/s1x4eysXgp1YsK9e/YFIeS/MlznioAJ9KJPUNOafAQ0Aw=="/>
             </sparkle:deltas>
         </item>
     </channel>

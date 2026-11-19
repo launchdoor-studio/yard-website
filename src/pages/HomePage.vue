@@ -39,10 +39,10 @@ const features = [
   { icon: "capture", title: "Capture in an instant", body: "Grab an area, a window with its rounded corners, one display, or all of them, from a shortcut or the menu bar." },
   { icon: "preview", title: "Keep your flow", body: "Each capture waits as a card in the corner. Copy, drag, save, or edit it without breaking focus." },
   { icon: "history", title: "Never lose one", body: "Swiped one away too soon? Press ⌥⇧⌘H to see the last day's captures and bring any of them back.", isNew: true },
-  { icon: "edit", title: "Say what matters", body: "Crop, then add arrows, boxes, and text in a lightweight native editor." },
+  { icon: "edit", title: "Say what matters", body: "Crop, add arrows, boxes, and text, and redact, blur, or pixelate anything private." },
 ];
 
-const roadmap = ["Secure redaction", "Blur & pixelate", "Backgrounds & padding"];
+const roadmap = ["Backgrounds & padding"];
 
 </script>
 
