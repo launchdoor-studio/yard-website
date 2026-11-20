@@ -9,6 +9,7 @@ export const createAppRouter = (history: RouterHistory) => createRouter({
     { path: "/privacy", name: "privacy", component: () => import("./pages/PrivacyPage.vue") },
     { path: "/terms", name: "terms", component: () => import("./pages/TermsPage.vue") },
     { path: "/refunds", name: "refunds", component: () => import("./pages/RefundPage.vue") },
+    { path: "/upgrades", name: "upgrades", component: () => import("./pages/UpgradesPage.vue") },
     { path: "/changelog", name: "changelog", component: () => import("./pages/ChangelogPage.vue") },
     { path: "/thanks", name: "thanks", component: () => import("./pages/ThanksPage.vue") },
     { path: "/:pathMatch(.*)*", name: "notfound", component: () => import("./pages/NotFoundPage.vue") },

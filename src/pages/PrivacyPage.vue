@@ -9,6 +9,7 @@ import { site } from "../data/site";
 
     <h2>Screenshots and the app</h2>
     <p>Yard uses macOS Screen Recording permission to capture images when you ask it to. Your captures, edits, and settings are stored locally on your Mac. Yard does not upload your captures to us, and it does not include analytics or advertising tools.</p>
+    <p>So you can bring a capture back, Yard keeps recent captures on your Mac for up to a day, then deletes them. Editing a capture, for example redacting part of it, changes the copy you copy or save; the original capture stays in that local history until it is deleted. You can delete captures from Recent Captures at any time.</p>
 
     <h2>Information Yard sends</h2>
     <p>Yard connects to the internet only for the following:</p>
@@ -28,6 +29,18 @@ import { site } from "../data/site";
 
     <h2>Service providers</h2>
     <p>We use third-party providers for payments and licensing, website hosting, file delivery, and website analytics. They process information only as needed to provide those services.</p>
+
+    <h2>How long we keep information</h2>
+    <p>We keep order and license records for as long as your license is in use and as long as required by law, for example for tax purposes. We keep support emails for as long as needed to help you.</p>
+
+    <h2>Where information is processed</h2>
+    <p>Our service providers may process information in countries other than yours. Where the law requires it, they do so with appropriate safeguards.</p>
+
+    <h2>Security</h2>
+    <p>We use reasonable measures to protect the information we hold, but no method of transmission or storage is completely secure. To report a security issue, email <a :href="`mailto:${site.contactEmail}`">{{ site.contactEmail }}</a>.</p>
+
+    <h2>Children</h2>
+    <p>Yard and this website are not directed to children under 13, and we do not knowingly collect their personal information.</p>
 
     <h2>Your rights</h2>
     <p>Depending on where you live, you may have the right to access, correct, or delete personal information we hold about you. Contact us at <a :href="`mailto:${site.contactEmail}`">{{ site.contactEmail }}</a>. We may retain some records where required by law, such as for tax purposes.</p>

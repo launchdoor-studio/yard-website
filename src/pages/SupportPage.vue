@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { release } from "../data/site";
 
-const supportEmail = "aftaab@aftaab.dev";
+const supportEmail = "hello@maskedsyntax.com";
 </script>
 
 <template>

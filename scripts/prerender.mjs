@@ -4,7 +4,7 @@
  * canonical link, social tags and JSON-LD, then writes sitemap.xml, robots.txt and llms.txt.
  * Crawlers that don't run JavaScript (most AI crawlers) then see the full content.
  */
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -82,5 +82,18 @@ Sitemap: ${abs("/sitemap.xml")}
 );
 
 await writeFile(resolve(dist, "llms.txt"), llmsTxt());
+
+// RFC 9116: where to report security issues. Expires a year after each deploy.
+const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().replace(/\.\d+Z$/, "Z");
+await mkdir(resolve(dist, ".well-known"), { recursive: true });
+await writeFile(
+  resolve(dist, ".well-known/security.txt"),
+  `Contact: mailto:${site.contactEmail}
+Expires: ${expires}
+Preferred-Languages: en
+Canonical: ${abs("/.well-known/security.txt")}
+Policy: ${abs("/privacy")}
+`,
+);
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`wrote sitemap.xml (${indexed.length} URLs), robots.txt, llms.txt`);
+console.log(`wrote sitemap.xml (${indexed.length} URLs), robots.txt, llms.txt, .well-known/security.txt`);

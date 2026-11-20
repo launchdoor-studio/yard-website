@@ -10,7 +10,7 @@ export const site = {
   studio: { name: "MaskedSyntax", url: "https://maskedsyntax.com" },
   // The business that sells Yard, as named in the legal pages.
   seller: "MaskedSyntax",
-  contactEmail: "aftaab@aftaab.dev",
+  contactEmail: "hello@maskedsyntax.com",
 } as const;
 
 /**
@@ -26,7 +26,7 @@ export const release = {
 };
 
 /** Shown as the "Last updated" date on the privacy, terms, and refund pages. */
-export const legalUpdated = "November 7, 2026";
+export const legalUpdated = "November 19, 2026";
 
 export type Plan = {
   id: "personal" | "team";
@@ -42,6 +42,10 @@ export type Plan = {
 export const purchase = {
   currency: "USD",
   refundDays: 14,
+  // The upgrade policy (/upgrades), also stated in the terms, FAQ, and pricing. Purchases made within
+  // this many months before a new major version is released get it free; earlier ones get the discount.
+  freeUpgradeMonths: 12,
+  upgradeDiscount: 50,
   // Percent off the Personal plan, given as a Lemon Squeezy discount code on request.
   studentDiscount: 30,
   // Lemon Squeezy's buyer portal, where customers find license keys, receipts, and invoices.

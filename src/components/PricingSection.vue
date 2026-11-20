@@ -5,6 +5,7 @@ import { faqs } from "../data/faq";
 
 const included = [
   "Every 1.x update, free",
+  `Free 2.0 if bought within ${purchase.freeUpgradeMonths} months of it`,
   "Area, window, and display capture",
   "Floating preview and editor",
   "No account, works fully offline",
@@ -28,7 +29,7 @@ const comparison = [
 
 <template>
   <section id="pricing" class="section page-width pricing-section" data-section="pricing">
-    <div class="pricing-heading"><p class="eyebrow">Pricing</p><h2>Buy it once.<br />Keep it forever.</h2><p>No subscription and no yearly renewal. Every 1.x update is included, however long 1.x lasts.</p></div>
+    <div class="pricing-heading"><p class="eyebrow">Pricing</p><h2>Buy it once.<br />Keep it forever.</h2><p>No subscription and no yearly renewal. Every 1.x update is included. Buy within {{ purchase.freeUpgradeMonths }} months before 2.0 and it's yours free; otherwise upgrade for {{ purchase.upgradeDiscount }}% off. <RouterLink to="/upgrades">How upgrades work</RouterLink></p></div>
 
     <div class="plan-grid">
       <article v-for="plan in purchase.plans" :key="plan.id" :class="['plan-card', { 'plan-card-team': plan.id === 'team' }]">

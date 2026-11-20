@@ -65,6 +65,13 @@ export const pages: PageMeta[] = [
     lastmod: isoDate(legalUpdated),
   },
   {
+    name: "upgrades",
+    path: "/upgrades",
+    title: "Yard: Updates & Upgrades",
+    description: `Every update to the version of Yard you bought is free. Bought within ${purchase.freeUpgradeMonths} months before a new major version? It's free too; otherwise upgrade for ${purchase.upgradeDiscount}% off.`,
+    lastmod: isoDate(legalUpdated),
+  },
+  {
     name: "thanks",
     path: "/thanks",
     title: "Yard: Thanks",
@@ -172,7 +179,7 @@ export function llmsTxt(): string {
 - Platform: ${release.requirements}
 - Current version: ${release.version}${latest?.date ? ` (released ${latest.date})` : ""}
 - Download: ${release.downloadUrl} (free download; capturing needs a license key)
-- Price: ${personal.name} $${personal.price} one-time for up to ${personal.macs} Macs; ${team.name} $${team.price} one-time for up to ${team.macs} Macs. All 1.x updates are free.
+- Price: ${personal.name} $${personal.price} one-time for up to ${personal.macs} Macs; ${team.name} $${team.price} one-time for up to ${team.macs} Macs. All 1.x updates are free. A new major version is free if bought within ${purchase.freeUpgradeMonths} months before its release; otherwise ${purchase.upgradeDiscount}% off (${url("/upgrades")}).
 - Refunds: ${purchase.refundDays}-day money-back guarantee
 - Privacy: screenshots stay on your Mac; no account, no analytics in the app, works offline
 - Contact: ${site.contactEmail}
@@ -207,5 +214,6 @@ ${releases.map((r) => `### ${r.version}${r.date ? ` (${r.date})` : ""}\n${strip(
 - [Privacy Policy](${url("/privacy")})
 - [Terms](${url("/terms")})
 - [Refund Policy](${url("/refunds")})
+- [Updates & Upgrades](${url("/upgrades")}): what a license includes and how major-version upgrades work
 `;
 }

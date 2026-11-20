@@ -281,3 +281,8 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .rr-pointer { z-index: 2; transform-origin: 10% 7%; transition: transform .08s; }.rr-pointer.is-pressed { transform: scale(.88); }
 .redact-section { grid-template-columns: .95fr 1.05fr; padding-top: 0; }
 @media (max-width: 900px) { .redact-section { grid-template-columns: 1fr; } }
+.legal-table { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.legal-table > div { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; padding: 12px 16px; }.legal-table > div + div { border-top: 1px solid var(--line); }
+.legal-table-head { color: var(--muted); font-size: 13px; background: var(--surface-soft); }
+@media (max-width: 560px) { .legal-table > div { gap: 8px; padding: 10px 12px; font-size: 13px; }.legal-table-head { font-size: 12px !important; } }
+.pricing-heading p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; white-space: nowrap; }
