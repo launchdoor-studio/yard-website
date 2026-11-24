@@ -6,7 +6,7 @@ import { personalPlan, purchase, site, teamPlan } from "../data/site";
 <template>
   <LegalPage title="Terms of Sale & License" :lede="`These terms cover buying and using Yard, provided by ${site.seller}, the name Yard's independent developer works under. By purchasing or installing Yard, you agree to them.`">
     <h2>Buying Yard</h2>
-    <p>Yard is sold as a one-time purchase: Personal for ${{ personalPlan.price }} {{ purchase.currency }} or Team for ${{ teamPlan.price }} {{ purchase.currency }}, plus any applicable tax. Orders are processed by <a href="https://www.lemonsqueezy.com" rel="noopener">Lemon Squeezy</a>, our reseller and merchant of record, and are also subject to the <a href="https://www.lemonsqueezy.com/buyer-terms" rel="noopener">Lemon Squeezy Buyer Terms</a>. Prices and promotional discounts may change at any time.</p>
+    <p>Yard is sold as a one-time purchase: Personal for ${{ personalPlan.price }} {{ purchase.currency }} or Team for ${{ teamPlan.price }} {{ purchase.currency }}, plus any applicable tax. Orders are processed by <a href="https://dodopayments.com" rel="noopener">Dodo Payments</a>, our reseller and merchant of record, and are also subject to the terms Dodo Payments presents at checkout. Prices and promotional discounts may change at any time.</p>
 
     <h2>Your license</h2>
     <p>A purchase gives you a non-exclusive, non-transferable license to use Yard:</p>

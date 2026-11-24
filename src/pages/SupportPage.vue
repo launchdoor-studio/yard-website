@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { release } from "../data/site";
+import { personalPlan, purchase, release, teamPlan } from "../data/site";
 
 const supportEmail = "hello@maskedsyntax.com";
 </script>
@@ -50,6 +50,20 @@ const supportEmail = "hello@maskedsyntax.com";
           <li><strong>Make sure Yard is running.</strong> Look for the Yard icon in the menu bar. If it's missing, open Yard from Applications.</li>
         </ul>
         <p>Still stuck? Email <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a> with your macOS version and what you're seeing.</p>
+      </div>
+    </div>
+
+    <h2 id="license" class="support-section-title">License keys</h2>
+    <div class="support-card">
+      <div class="support-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="m11 12 8-8m-3 3 2 2m-4 0 1.5 1.5" /></svg></div>
+      <div>
+        <ul class="support-list support-checks">
+          <li><strong>Activate Yard.</strong> Open Yard's Settings, choose License, and paste the key from your purchase email.</li>
+          <li><strong>Lost your key?</strong> Check your spam folder for the email from Dodo Payments, our checkout provider, or sign in to your <a :href="purchase.ordersUrl" rel="noopener">order history</a> with the email you bought with to see your key and invoice.</li>
+          <li><strong>Moving to a new Mac?</strong> In Settings, License, click Deactivate This Mac on the old one first, then activate on the new one. Personal works on {{ personalPlan.macs }} Macs at a time and Team on {{ teamPlan.macs }}.</li>
+          <li><strong>Old Mac gone?</strong> If you can't deactivate it any more, email us and we'll free its activation.</li>
+        </ul>
+        <p>Anything else about your purchase: email <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a>.</p>
       </div>
     </div>
 

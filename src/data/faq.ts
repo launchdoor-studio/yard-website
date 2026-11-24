@@ -9,6 +9,6 @@ export const faqs = [
   { q: "How do I move Yard to a new Mac?", a: `Deactivate it on the old Mac to free up a slot, or email ${site.contactEmail} for help.` },
   { q: "Is there a free trial?", a: `No, but every purchase comes with a ${purchase.refundDays}-day money-back guarantee. Try it properly, and if it isn't for you, ask for a refund.` },
   { q: "How does the student discount work?", a: `Email ${site.contactEmail} from your school or university address and we'll send a code for ${purchase.studentDiscount}% off Personal.` },
-  { q: "Where are my license key and invoice?", a: "Both arrive by email from Lemon Squeezy right after checkout. You can find them again any time in your Lemon Squeezy orders page." },
+  { q: "Where are my license key and invoice?", a: "Both arrive by email from Dodo Payments, our checkout provider, right after checkout. You can find them again any time in your order history: sign in there with the email you bought with." },
   { q: "Does Yard work on Windows or older macOS?", a: "No. Yard is built for macOS 14 or later, on Apple silicon and Intel Macs." },
 ];
