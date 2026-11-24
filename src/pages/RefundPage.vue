@@ -9,7 +9,7 @@ import { purchase, site } from "../data/site";
     <p>Refund requests made within {{ purchase.refundDays }} days of the purchase date are eligible for a full refund. Requests after that are at our discretion.</p>
 
     <h2>How to request</h2>
-    <p>Email <a :href="`mailto:${site.contactEmail}`">{{ site.contactEmail }}</a> with your order number from your receipt. Approved refunds are issued through <a href="https://www.lemonsqueezy.com" rel="noopener">Lemon Squeezy</a> to the original payment method. Processing times depend on your payment provider.</p>
+    <p>Email <a :href="`mailto:${site.contactEmail}`">{{ site.contactEmail }}</a> with your order number from your receipt. Approved refunds are issued through <a href="https://dodopayments.com" rel="noopener">Dodo Payments</a>, our merchant of record, to the original payment method. Processing times depend on your payment provider.</p>
 
     <h2>After a refund</h2>
     <p>The license for a refunded purchase is deactivated.</p>

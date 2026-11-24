@@ -45,7 +45,7 @@ const comparison = [
 
     <div class="pricing-assurance">
       <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 3.7-2.5 6.7-6 8.3-3.5-1.6-6-4.6-6-8.3V5l6-2.5Z" /><path d="m7.5 10 1.6 1.6 3.6-3.7" /></svg>{{ purchase.refundDays }}-day money-back guarantee</span>
-      <small>Prices in {{ purchase.currency }}. Taxes may apply. Requires macOS 14 or later. Secure checkout by Lemon Squeezy.</small>
+      <small>Prices in {{ purchase.currency }}. Taxes may apply. Requires macOS 14 or later. Secure checkout by Dodo Payments.</small>
     </div>
 
     <div class="student-strip">
@@ -71,7 +71,7 @@ const comparison = [
     <div class="faq" data-section="faq">
       <h3>Questions</h3>
       <dl class="faq-grid"><div v-for="item in faqs" :key="item.q"><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div></dl>
-      <p class="faq-more">Lost your key? Find it in your <a :href="purchase.ordersUrl" rel="noopener" @click="trackCta('orders', 'faq')">Lemon Squeezy orders</a>. Anything else: <a :href="`mailto:${site.contactEmail}`" @click="trackCta('contact_email', 'faq')">{{ site.contactEmail }}</a>.</p>
+      <p class="faq-more">Lost your key? Find it in your <a :href="purchase.ordersUrl" rel="noopener" @click="trackCta('orders', 'faq')">order history</a>. Anything else: <a :href="`mailto:${site.contactEmail}`" @click="trackCta('contact_email', 'faq')">{{ site.contactEmail }}</a>.</p>
     </div>
   </section>
 </template>

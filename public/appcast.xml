@@ -3,6 +3,28 @@
     <channel>
         <title>Yard</title>
         <item>
+            <title>1.2.1</title>
+            <pubDate>Wed, 25 Nov 2026 01:09:59 +0530</pubDate>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>Yard 1.2.1</h2>
+<p>Improvements to licensing.</p>
+<ul>
+  <li><strong>More dependable license checks.</strong> Yard now activates and checks your license through its own license server.</li>
+  <li><strong>License help.</strong> Settings, License now links to help with lost keys and moving Yard to a new Mac.</li>
+</ul>
+]]></description>
+            <enclosure url="https://downloads.tryyard.app/Yard-1.2.1.dmg" length="3340187" type="application/octet-stream" sparkle:edSignature="yap1BLLZINdK+QYlICmumNXrM8bSGRfKyETnyhXDpKdlhVLt5FI9I0gC4V32EHHPxyfCbBRWzNBGz9rNyTSkDw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://downloads.tryyard.app/Yard6-5.delta" sparkle:deltaFrom="5" length="165042" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="6KlxwcRaQObXMhH9iKZVJ/OwgXuCfC+nSfVc+0cAv4bgHCbpy8S62Yg+qX9URanfNhwGnoDaUsKz0r7MiiQkAA=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard6-4.delta" sparkle:deltaFrom="4" length="203810" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Swgt22ObIlptD97xSrnKw8A8Z4FpC4AGeuKUB1EI04xJXkeGyf3S872aHG4LCB54yjNVafCGeImQiOs5Ski6BQ=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard6-3.delta" sparkle:deltaFrom="3" length="329630" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="skB0+JenoQ01/wmQWMuNVXiaTSCCOB0kbPfWLq17PEvYZSNnn5gtNVRczW+yEhO+B+jDOLXp4FfisoMYl3dCBA=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard6-2.delta" sparkle:deltaFrom="2" length="331334" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="pciQb/KArdXm8AESzMEi/0t/YT/5x44BZUf4aoD0lD8oefyDaHC3AF3LzbmAqiQ0V09uniLZwwohz+d7ayirDQ=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard6-1.delta" sparkle:deltaFrom="1" length="408666" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="r4zJRyfsQEjNhKGTcIY6TOCw+FZGyCyoSdbGZb9lewmlkuDxvPi+I4uJi2TYnmvam5E8I+ss//bA7QnAADOzAg=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.2.0</title>
             <pubDate>Thu, 19 Nov 2026 22:12:32 +0530</pubDate>
             <sparkle:version>5</sparkle:version>
@@ -45,24 +67,6 @@
                 <enclosure url="https://downloads.tryyard.app/Yard4-3.delta" sparkle:deltaFrom="3" length="258570" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="GgqS7KNxLOA+at7TlB+/MzkFEkVzswKvakJFVW/wrjUnIrL85DVecNkqUeFuifQWZ2dh3dvBfcNiBXsOozMCAA=="/>
                 <enclosure url="https://downloads.tryyard.app/Yard4-2.delta" sparkle:deltaFrom="2" length="257882" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="EDqvAbm7x8WC4JE19lErLfPxh7orNogP1/gop3FKX/c3Vunj+O9Qd4+fMp0tCYUodRe3ZiYGKwddKJc2mr22DA=="/>
                 <enclosure url="https://downloads.tryyard.app/Yard4-1.delta" sparkle:deltaFrom="1" length="343950" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="ThdVqVJHGF04UPuY62CUTGk/hxRtdacx82dOf7o7693GSLcNKFNjcsST2lbIk0FHcDp5YJ8jNkyhsAm09cu2Ag=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.0.2</title>
-            <pubDate>Sun, 08 Nov 2026 20:25:15 +0530</pubDate>
-            <sparkle:version>3</sparkle:version>
-            <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Yard 1.0.2</h2>
-<p>A smoother first launch.</p>
-<ul>
-  <li><strong>One permission prompt.</strong> The first time you take a screenshot, Yard now shows only the macOS Screen Recording prompt, instead of also opening System Settings behind it.</li>
-</ul>
-]]></description>
-            <enclosure url="https://downloads.tryyard.app/Yard-1.0.2.dmg" length="3198740" type="application/octet-stream" sparkle:edSignature="H9LgTB7hp3fvHEe2M6vaHoAiPdGHKSu4HZRnaIW9jz9UgeCPGeHDiGyXfzmUgxx0CxPl39AUpX5ZM7shaZDKAA=="/>
-            <sparkle:deltas>
-                <enclosure url="https://downloads.tryyard.app/Yard3-2.delta" sparkle:deltaFrom="2" length="68078" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="/WzHv0Or5nmEL7+wpjao1DwnsVffRnfQtnVx3TwQiL9Ks43FaZiTTFRJ0R/deQyd/tpqtuGYBkQT2RekJH6IBQ=="/>
-                <enclosure url="https://downloads.tryyard.app/Yard3-1.delta" sparkle:deltaFrom="1" length="218190" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="0ibiZBF7fcMjb3fddPcXdSmgS96a3pAgBpwpAP01I6M8GCdjHWI1Kx3Oxe/f/WmZneo5X0SMAiZAgtlz8dDlDw=="/>
             </sparkle:deltas>
         </item>
     </channel>

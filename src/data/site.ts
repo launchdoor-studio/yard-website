@@ -19,25 +19,31 @@ export const site = {
  * links to a missing file.
  */
 export const release = {
-  version: "1.2.0",
+  version: "1.2.1",
   available: true,
   get downloadUrl() { return `https://downloads.tryyard.app/Yard-${this.version}.dmg`; },
   requirements: "macOS 14 or later, on Apple silicon and Intel",
 };
 
 /** Shown as the "Last updated" date on the privacy, terms, and refund pages. */
-export const legalUpdated = "November 19, 2026";
+export const legalUpdated = "November 25, 2026";
 
 export type Plan = {
   id: "personal" | "team";
   name: string;
   price: number;
-  // Lemon Squeezy activation limit for this variant's license keys; keep in sync with the store.
+  // Activation limit of this plan's license keys; keep in sync with the Dodo product and with
+  // DODO_PRODUCTS in license-server/wrangler.jsonc.
   macs: number;
   audience: string;
-  // Lemon Squeezy checkout link for this variant. While null, its buy button reads "Coming soon".
+  // Checkout link for this plan. While null, its buy button reads "Coming soon".
   checkoutUrl: string | null;
 };
+
+// Dodo Payments, our merchant of record. Checkout returns buyers to /thanks.
+const dodoBusinessId = "bus_0NsMxWwvclwbGzFPiIQi7";
+const dodoCheckout = (productId: string) =>
+  `https://checkout.dodopayments.com/buy/${productId}?quantity=1&redirect_url=${encodeURIComponent("https://tryyard.app/thanks")}`;
 
 export const purchase = {
   currency: "USD",
@@ -46,13 +52,13 @@ export const purchase = {
   // this many months before a new major version is released get it free; earlier ones get the discount.
   freeUpgradeMonths: 12,
   upgradeDiscount: 50,
-  // Percent off the Personal plan, given as a Lemon Squeezy discount code on request.
+  // Percent off the Personal plan, given as a single-use Dodo discount code on request.
   studentDiscount: 30,
-  // Lemon Squeezy's buyer portal, where customers find license keys, receipts, and invoices.
-  ordersUrl: "https://app.lemonsqueezy.com/my-orders",
+  // Dodo's customer portal: buyers sign in with their purchase email to find keys and invoices.
+  ordersUrl: `https://customer.dodopayments.com/login/${dodoBusinessId}`,
   plans: [
-    { id: "personal", name: "Personal", price: 19, macs: 2, audience: "For you, on your Mac and a spare.", checkoutUrl: "https://maskedsyntax.lemonsqueezy.com/checkout/buy/8bf4d1d7-33e9-4523-9bce-17378fe9ca1d?enabled=2336415" },
-    { id: "team", name: "Team", price: 39, macs: 5, audience: "For a household or a small team.", checkoutUrl: "https://maskedsyntax.lemonsqueezy.com/checkout/buy/8bf4d1d7-33e9-4523-9bce-17378fe9ca1d?enabled=2336416" },
+    { id: "personal", name: "Personal", price: 19, macs: 2, audience: "For you, on your Mac and a spare.", checkoutUrl: dodoCheckout("pdt_0Nsf74aTicHvIFY1yzjJW") },
+    { id: "team", name: "Team", price: 39, macs: 5, audience: "For a household or a small team.", checkoutUrl: dodoCheckout("pdt_0Nsf74cYAaBhU3HDUO7Jl") },
   ] as Plan[],
 } as const;
 
