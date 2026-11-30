@@ -102,6 +102,8 @@ export const featureList = [
   "Editor with crop, arrows, boxes, and text",
   "Secure redaction: solid covers that replace the pixels underneath in the exported image, so the original content is not in the file",
   "Blur and pixelate for obscuring parts of a capture (they obscure rather than erase; redaction is the secure option)",
+  "Backgrounds behind a capture: a plain color, a gradient, the desktop wallpaper, or a picked image (optionally blurred), with padding, rounded corners, a shadow, and 16:9, 1:1, 4:5, or 9:16 sizes that add space but never crop",
+  "Remembers the last background and can apply it to quick copies and saves without opening the editor",
   "Window captures keep their rounded corners, with or without the macOS shadow",
   "Per-shortcut action: open the preview, copy to the clipboard, or save automatically",
   "PNG or JPEG at full Retina resolution",
@@ -196,7 +198,7 @@ ${featureList.map((item) => `- ${item}`).join("\n")}
 
 ## Not available yet
 
-Backgrounds and padding, and cloud share links, are not in ${site.name} today. Recent Captures covers the last day only; there is no longer-term screenshot history.
+Cloud share links are not in ${site.name} today. Recent Captures covers the last day only; there is no longer-term screenshot history.
 
 ## FAQ
 

@@ -1,5 +1,5 @@
 /** The newest feature, linked from the hero badge. Update it with each release that adds something worth showing. */
-export const highlight: { text: string; href: string } | null = { text: "Redact, blur, and pixelate are here", href: "/changelog#v1.2.0" };
+export const highlight: { text: string; href: string } | null = { text: "Backgrounds, padding, and shadows are here", href: "/changelog#v1.3.0" };
 
 export const site = {
   name: "Yard",
@@ -19,7 +19,7 @@ export const site = {
  * links to a missing file.
  */
 export const release = {
-  version: "1.2.1",
+  version: "1.3.0",
   available: true,
   get downloadUrl() { return `https://downloads.tryyard.app/Yard-${this.version}.dmg`; },
   requirements: "macOS 14 or later, on Apple silicon and Intel",
