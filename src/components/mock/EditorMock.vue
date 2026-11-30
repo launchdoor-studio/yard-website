@@ -4,11 +4,23 @@
 import { computed } from "vue";
 
 type Tool = "select" | "crop" | "arrow" | "rectangle" | "redact" | "blur" | "pixelate" | "text";
-const props = withDefaults(defineProps<{ tool?: Tool; canUndo?: boolean; copied?: boolean; sizeLabel?: string }>(), {
+// The Background panel (BeautifyInspector.swift): `panel` is how far it has slid open (0–1),
+// `frame` how far the framed preview has grown in (0–1), and `gradient` the chosen preset.
+type GradientID = (typeof gradients)[number]["id"];
+const props = withDefaults(defineProps<{
+  tool?: Tool; canUndo?: boolean; copied?: boolean; sizeLabel?: string;
+  panel?: number; frame?: number; gradient?: GradientID | null;
+  /** Width over height of the capture in the slot, so the frame can fit the canvas both ways. */
+  aspect?: number;
+}>(), {
   tool: "select",
   canUndo: false,
   copied: false,
   sizeLabel: "2,560 × 1,440 px",
+  panel: 0,
+  frame: 0,
+  gradient: null,
+  aspect: 1672 / 941,
 });
 
 // EditorView.toolHint, verbatim.
@@ -23,6 +35,35 @@ const hints: Record<Tool, string> = {
   text: "Click where text should begin",
 };
 const hint = computed(() => hints[props.tool]);
+
+// BeautifyGradient.presets. Swift angles run clockwise from "left to right"; CSS starts at "to top".
+const gradients = [
+  { id: "dusk", colors: ["#6A5CFF", "#E85AA8"], angle: 45 },
+  { id: "ocean", colors: ["#1FA2FF", "#12D8C2"], angle: 45 },
+  { id: "sunset", colors: ["#FF7A45", "#FFC53D"], angle: 45 },
+  { id: "forest", colors: ["#134E3A", "#3FB37F"], angle: 45 },
+  { id: "peach", colors: ["#FFD3C4", "#FBC2EB"], angle: 45 },
+  { id: "sky", colors: ["#C9E7FF", "#E9E4FF"], angle: 90 },
+  { id: "aurora", colors: ["#2B1E6B", "#5B3FD6", "#27C2C2"], angle: 135 },
+  { id: "graphite", colors: ["#2A2D34", "#5A606B"], angle: 90 },
+] as const;
+const css = (g: (typeof gradients)[number]) => `linear-gradient(${g.angle + 90}deg, ${g.colors.join(", ")})`;
+const current = computed(() => gradients.find((g) => g.id === props.gradient) ?? null);
+// The starter style a first background brings: 48 pt padding, 12 pt corners, a soft shadow.
+// On a 605 pt wide capture, 48 pt is about 6.8% of the frame's width.
+// The frame's width is the smaller of the canvas width and what its height allows, given the
+// frame's own shape, so a tall frame never spills out of the canvas.
+const frameStyle = computed(() => {
+  const f = current.value ? props.frame * 0.068 : 0;
+  const ratio = 1 / ((1 - 2 * f) / props.aspect + 2 * f);
+  const width = `min(100cqw, ${100 * ratio}cqh)`;
+  return {
+    width,
+    padding: `calc(${width} * ${f})`,
+    ...(current.value ? { background: css(current.value), "--me-radius": `${props.frame * 9}px` } : {}),
+  };
+});
+const directions = ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"];
 
 // EditorColor.palette, in order. The first is the default selection.
 const palette = ["#f22e29", "#ff8c14", "#ffd11a", "#2eb857", "#247af2", "#8c47eb", "#0d0d0f", "#ffffff"];
@@ -54,6 +95,8 @@ const arrowPath = [
       <span :class="['me-btn', { 'is-active': tool === 'pixelate' }]" title="Pixelate" data-target="tool-pixelate"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1.5" /><path d="M6 2v12M10 2v12M2 6h12M2 10h12" /></svg></span>
       <span :class="['me-btn me-text', { 'is-active': tool === 'text' }]" title="Text" data-target="tool-text">Aa</span>
       <span class="me-divider"></span>
+      <span :class="['me-btn', { 'is-active': panel > 0.5 }]" title="Background (⌘B)" data-target="tool-background"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.6" /><path d="m1.8 11.2 3.6-3.6 3 3 2-2 3.8 3.6" /><circle cx="10.6" cy="5.9" r="1.1" /></svg></span>
+      <span class="me-divider"></span>
       <span :class="['me-btn', { 'is-disabled': !canUndo }]" title="Undo"><svg viewBox="0 0 16 16"><path d="M5.5 3 2.5 6l3 3M2.5 6h7a4 4 0 0 1 0 8H8" /></svg></span>
       <span class="me-btn is-disabled" title="Redo"><svg viewBox="0 0 16 16"><path d="m10.5 3 3 3-3 3M13.5 6h-7a4 4 0 0 0 0 8H8" /></svg></span>
       <span class="me-btn is-disabled" title="Delete selection"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.2a1 1 0 0 0 1 .8h4.6a1 1 0 0 0 1-.8L12 4M6.8 6.5v5M9.2 6.5v5" /></svg></span>
@@ -62,7 +105,9 @@ const arrowPath = [
       <span class="me-popup">Medium<svg viewBox="0 0 10 14"><path d="m2.5 5 2.5-2.5L7.5 5M2.5 9l2.5 2.5L7.5 9" /></svg></span>
       <span class="me-hint">{{ hint }}</span>
     </div>
+    <div class="me-body">
     <div class="me-canvas">
+      <div class="me-frame" :style="frameStyle">
       <slot>
         <div class="me-image">
           <img src="../../assets/mock/capture-photo.jpg" alt="" width="1600" height="900" />
@@ -75,6 +120,32 @@ const arrowPath = [
           </svg>
         </div>
       </slot>
+      </div>
+    </div>
+    <div class="me-panel" :style="{ width: `${panel * 210}px` }" aria-hidden="true">
+      <div class="me-panel-inner">
+        <b class="me-ptitle">Background</b>
+        <div class="me-seg">
+          <span :class="{ on: !current }">None</span><span>Plain</span><span :class="{ on: current }" data-target="seg-gradient">Gradient</span><span>Image</span>
+        </div>
+        <template v-if="current">
+          <div class="me-swatches">
+            <i v-for="g in gradients" :key="g.id" :class="{ on: g.id === gradient }" :style="{ background: css(g) }" :data-target="`swatch-${g.id}`"></i>
+          </div>
+          <div class="me-dirs"><span v-for="(d, i) in directions" :key="d" :class="{ on: i === 1 }">{{ d }}</span></div>
+        </template>
+        <p v-else class="me-note">Transparent. PNG keeps it; JPEG fills it with white.</p>
+        <div class="me-prow"><b class="me-ptitle">Padding</b><span>{{ current ? 48 : 0 }} pt</span></div>
+        <div class="me-slider"><i :style="{ width: current ? '30%' : '0%' }"></i></div>
+        <div class="me-prow"><b class="me-ptitle">Corners</b><span>{{ current ? 12 : 0 }} pt</span></div>
+        <div class="me-slider"><i :style="{ width: current ? '37.5%' : '0%' }"></i></div>
+        <b class="me-ptitle">Shadow</b>
+        <div class="me-seg"><span :class="{ on: !current }">Off</span><span :class="{ on: current }">Soft</span><span>Strong</span></div>
+        <b class="me-ptitle">Size</b>
+        <span class="me-popup me-size-menu">Auto (fit the capture)<svg viewBox="0 0 10 14"><path d="m2.5 5 2.5-2.5L7.5 5M2.5 9l2.5 2.5L7.5 9" /></svg></span>
+        <span class="me-push me-reset">Reset</span>
+      </div>
+    </div>
     </div>
     <div class="me-footer" aria-hidden="true">
       <span class="me-size">{{ sizeLabel }}</span>

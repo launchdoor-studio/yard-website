@@ -65,7 +65,7 @@ const roadmap: string[] = [];
     </div>
 
     <div class="product-stage page-width reveal reveal-5">
-      <div class="stage-desktop"><EditorMock /></div>
+      <div class="stage-desktop"><EditorMock :frame="1" gradient="dusk" /></div>
       <!-- Captures arriving in the corner of the screen, newest at the bottom. -->
       <div class="hero-stack" aria-hidden="true">
         <PreviewMock size-label="960 × 640" :progress="0.3"><img :src="stackPhotoA" alt="" /></PreviewMock>
@@ -76,9 +76,9 @@ const roadmap: string[] = [];
   </section>
 
   <section class="section page-width demo-section" data-section="demo">
-    <div class="section-heading"><p class="eyebrow">See it in action</p><h2>Shortcut to clipboard<br />in seconds.</h2><p>Press ⇧⌘4, drag, mark it up, copy. This is Yard's real flow, start to finish.</p></div>
+    <div class="section-heading"><p class="eyebrow">See it in action</p><h2>Shortcut to clipboard<br />in seconds.</h2><p>Press ⇧⌘4, drag, mark it up, add a background, copy. This is Yard's real flow, start to finish.</p></div>
     <div class="demo-frame">
-      <video ref="demo" :src="demoVideo" :poster="demoPoster" :controls="demoControls" autoplay muted loop playsinline preload="metadata" width="1600" height="1000" aria-label="Yard demo: capturing an area, opening it in the editor, drawing a box and an arrow, and copying it"></video>
+      <video ref="demo" :src="demoVideo" :poster="demoPoster" :controls="demoControls" autoplay muted loop playsinline preload="metadata" width="1600" height="1000" aria-label="Yard demo: capturing an area, opening it in the editor, drawing a box and an arrow, adding a gradient background, and copying it"></video>
     </div>
   </section>
 

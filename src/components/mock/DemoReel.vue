@@ -1,14 +1,14 @@
 <script setup lang="ts">
 // The looping product demo: ⇧⌘4, drag an area, open the preview in the editor,
-// draw a box and an arrow, copy, done. Every frame is a pure function of `t`
+// draw a box and an arrow, add a gradient background, copy, done. Every frame is a pure function of `t`
 // (seconds), so scripts/record-demo.mjs can render it frame by frame.
 // Labels, hints, and colours come from the SwiftUI sources the mocks mirror.
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, nextTick, onMounted, reactive, ref } from "vue";
 import EditorMock from "./EditorMock.vue";
 import MacDesktop from "./MacDesktop.vue";
 import PreviewMock from "./PreviewMock.vue";
 
-// The loop is 12 s long; frame 12.0 matches frame 0.
+// The loop is 15 s long (DEMO_SECONDS in demo-main.ts and record-demo.mjs); frame 15.0 matches frame 0.
 const props = defineProps<{ t: number }>();
 
 // Desktop geometry in cqw (the reel is 100 × 62.5). The screen is 1512 pt wide at 2×.
@@ -33,17 +33,27 @@ const root = ref<HTMLElement>();
 const targets = reactive<Record<string, { x: number; y: number }>>({});
 const canvas = reactive({ x: 0, y: 0, w: 1, h: 1 });
 
-onMounted(() => {
+// While true, the Background panel is drawn open so its swatches can be measured.
+const measuringPanel = ref(false);
+
+onMounted(async () => {
   // Measure with the entrance transforms off so targets match the settled layout.
   root.value!.classList.add("is-measuring");
   const box = root.value!.getBoundingClientRect();
   const toCqw = (v: number) => (v / box.width) * 100;
-  root.value!.querySelectorAll<HTMLElement>("[data-target]").forEach((el) => {
+  const measureTargets = () => root.value!.querySelectorAll<HTMLElement>("[data-target]").forEach((el) => {
     const r = el.getBoundingClientRect();
     targets[el.dataset.target!] = { x: toCqw(r.left + r.width / 2 - box.left), y: toCqw(r.top + r.height / 2 - box.top) };
   });
+  // The annotations are drawn before the panel opens, so the canvas is measured with it closed.
+  measureTargets();
   const image = root.value!.querySelector<HTMLElement>(".reel-editor .me-image")!.getBoundingClientRect();
   Object.assign(canvas, { x: toCqw(image.left - box.left), y: toCqw(image.top - box.top), w: toCqw(image.width), h: toCqw(image.height) });
+  measuringPanel.value = true;
+  await nextTick();
+  measureTargets();
+  measuringPanel.value = false;
+  await nextTick();
   root.value!.classList.remove("is-measuring");
 });
 
@@ -61,9 +71,12 @@ const moves = computed(() => [
   [6.8, 7.3, onCanvas(rectTo), at("tool-arrow")],
   [7.45, 7.8, at("tool-arrow"), onCanvas(arrowFrom)],
   [7.9, 8.6, onCanvas(arrowFrom), onCanvas(arrowTo)],
-  [8.8, 9.4, onCanvas(arrowTo), at("copy")],
-  [10.6, 11.1, at("copy"), at("done")],
-  [11.4, 11.95, at("done"), home],
+  [8.8, 9.3, onCanvas(arrowTo), at("tool-background")],
+  [9.8, 10.3, at("tool-background"), at("seg-gradient")],
+  [10.9, 11.3, at("seg-gradient"), at("swatch-sunset")],
+  [11.5, 12.0, at("swatch-sunset"), at("copy")],
+  [13.2, 13.7, at("copy"), at("done")],
+  [14.0, 14.6, at("done"), home],
 ] as const);
 
 const cursor = computed(() => {
@@ -76,7 +89,7 @@ const cursor = computed(() => {
   return pos;
 });
 
-const clicks = [4.0, 5.25, 7.35, 9.45, 11.2];
+const clicks = [4.0, 5.25, 7.35, 9.35, 10.35, 11.35, 12.05, 13.8];
 const pressed = computed(() => clicks.some((c) => props.t >= c && props.t < c + 0.15) || (props.t >= 1.6 && props.t < 2.8) || (props.t >= 5.8 && props.t < 6.6) || (props.t >= 7.9 && props.t < 8.6));
 
 const time = computed(() => props.t);
@@ -94,11 +107,16 @@ const sizeLabel = computed(() => `${Math.round(selection.value.w * pxPerCqw)} ×
 const previewIn = computed(() => span(time.value, 3.0, 3.3) * (time.value < 4.2 ? 1 : 0));
 const previewHovered = computed(() => time.value >= 3.7);
 const previewProgress = computed(() => 1 - (Math.min(time.value, 3.7) - 3.0) / 10);
-const editorIn = computed(() => (time.value < 11.25 ? span(time.value, 4.2, 4.45) : 1 - span(time.value, 11.25, 11.45)));
+const editorIn = computed(() => (time.value < 13.85 ? span(time.value, 4.2, 4.45) : 1 - span(time.value, 13.85, 14.05)));
 const tool = computed(() => (time.value >= 7.35 ? "arrow" : time.value >= 5.25 ? "rectangle" : "select"));
 const rectK = computed(() => span(time.value, 5.8, 6.6));
 const arrowK = computed(() => span(time.value, 7.9, 8.6));
-const copied = computed(() => time.value >= 9.5 && time.value < 11.0);
+const copied = computed(() => time.value >= 12.1 && time.value < 13.6);
+// ⌘B opens the Background panel; Gradient brings the first preset with the starter padding,
+// corners and shadow; then a second preset is picked.
+const panel = computed(() => (measuringPanel.value ? 1 : span(time.value, 9.35, 9.65)));
+const frame = computed(() => span(time.value, 10.35, 10.75));
+const gradient = computed(() => (measuringPanel.value ? "dusk" : time.value >= 11.35 ? "sunset" : time.value >= 10.35 ? "dusk" : null));
 
 const rectPath = computed(() => {
   const k = rectK.value;
@@ -144,7 +162,7 @@ const crosshair = computed(() => overlayOn.value);
     </div>
 
     <div class="reel-editor" :style="{ opacity: editorIn, transform: `scale(${0.97 + editorIn * 0.03})`, visibility: editorIn > 0 ? 'visible' : 'hidden' }">
-      <EditorMock :tool="tool" :can-undo="t >= 6.6" :copied="copied" :size-label="`${capture.w.toLocaleString('en-US')} × ${capture.h.toLocaleString('en-US')} px`">
+      <EditorMock :tool="tool" :can-undo="t >= 6.6" :copied="copied" :panel="panel" :frame="frame" :gradient="gradient" :aspect="capture.w / capture.h" :size-label="`${capture.w.toLocaleString('en-US')} × ${capture.h.toLocaleString('en-US')} px`">
         <div class="me-image reel-crop">
           <div class="reel-crop-inner" :style="cropStyle"><MacDesktop /></div>
           <svg class="me-annotations" :viewBox="`0 0 ${capture.w} ${capture.h}`">
