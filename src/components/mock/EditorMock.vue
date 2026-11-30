@@ -71,7 +71,7 @@ const red = palette[0];
 
 // Annotations in the photo's 1672 × 941 space: Medium (8 px) on a 2560 × 1440 capture.
 const lineWidth = 5.2;
-const arrow = { from: { x: 905, y: 300 }, to: { x: 592, y: 400 } };
+const arrow = { from: { x: 880, y: 770 }, to: { x: 668, y: 585 } };
 const angle = Math.atan2(arrow.to.y - arrow.from.y, arrow.to.x - arrow.from.x);
 const head = 24;
 const spread = Math.PI / 7;
@@ -83,7 +83,7 @@ const arrowPath = [
 </script>
 
 <template>
-  <div class="mock-editor" role="img" aria-label="Yard's Edit Screenshot window with an arrow, a box, and a text label on a lakeside photo">
+  <div class="mock-editor" role="img" aria-label="Yard's Edit Screenshot window with an arrow, a box, and a text label on a photo of a cabin by a lake">
     <div class="me-titlebar"><span class="me-lights"><i></i><i></i><i></i></span><span>Edit Screenshot</span></div>
     <div class="me-toolbar" aria-hidden="true">
       <span :class="['me-btn', { 'is-active': tool === 'select' }]" title="Select" data-target="tool-select"><svg viewBox="0 0 16 16"><path class="solid" d="M4 2.2v10.6l2.6-2.4 1.7 3.9 1.6-.7-1.7-3.8h3.6Z" /></svg></span>
@@ -114,9 +114,9 @@ const arrowPath = [
           <svg class="me-annotations" viewBox="0 0 1672 941" aria-hidden="true">
             <g :stroke="red" :stroke-width="lineWidth" fill="none" stroke-linecap="round" stroke-linejoin="round">
               <path :d="arrowPath" />
-              <rect x="322" y="352" width="252" height="128" stroke-linecap="butt" />
+              <rect x="378" y="372" width="282" height="210" stroke-linecap="butt" />
             </g>
-            <text x="915" y="300" fill="#ffffff" font-size="58" font-weight="600">Our cabin</text>
+            <text x="890" y="830" fill="#ffffff" font-size="58" font-weight="600">Our cabin</text>
           </svg>
         </div>
       </slot>

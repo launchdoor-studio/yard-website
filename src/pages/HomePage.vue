@@ -65,7 +65,7 @@ const roadmap: string[] = [];
     </div>
 
     <div class="product-stage page-width reveal reveal-5">
-      <div class="stage-desktop"><EditorMock :frame="1" gradient="dusk" /></div>
+      <div class="stage-desktop"><EditorMock :frame="1" gradient="sky" /></div>
       <!-- Captures arriving in the corner of the screen, newest at the bottom. -->
       <div class="hero-stack" aria-hidden="true">
         <PreviewMock size-label="960 × 640" :progress="0.3"><img :src="stackPhotoA" alt="" /></PreviewMock>

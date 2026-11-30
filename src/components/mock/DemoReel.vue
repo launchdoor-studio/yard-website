@@ -73,8 +73,8 @@ const moves = computed(() => [
   [7.9, 8.6, onCanvas(arrowFrom), onCanvas(arrowTo)],
   [8.8, 9.3, onCanvas(arrowTo), at("tool-background")],
   [9.8, 10.3, at("tool-background"), at("seg-gradient")],
-  [10.9, 11.3, at("seg-gradient"), at("swatch-sunset")],
-  [11.5, 12.0, at("swatch-sunset"), at("copy")],
+  [10.9, 11.3, at("seg-gradient"), at("swatch-sky")],
+  [11.5, 12.0, at("swatch-sky"), at("copy")],
   [13.2, 13.7, at("copy"), at("done")],
   [14.0, 14.6, at("done"), home],
 ] as const);
@@ -113,10 +113,10 @@ const rectK = computed(() => span(time.value, 5.8, 6.6));
 const arrowK = computed(() => span(time.value, 7.9, 8.6));
 const copied = computed(() => time.value >= 12.1 && time.value < 13.6);
 // ⌘B opens the Background panel; Gradient brings the first preset with the starter padding,
-// corners and shadow; then a second preset is picked.
+// corners and shadow; then the calmer Sky preset is picked.
 const panel = computed(() => (measuringPanel.value ? 1 : span(time.value, 9.35, 9.65)));
 const frame = computed(() => span(time.value, 10.35, 10.75));
-const gradient = computed(() => (measuringPanel.value ? "dusk" : time.value >= 11.35 ? "sunset" : time.value >= 10.35 ? "dusk" : null));
+const gradient = computed(() => (measuringPanel.value ? "dusk" : time.value >= 11.35 ? "sky" : time.value >= 10.35 ? "dusk" : null));
 
 const rectPath = computed(() => {
   const k = rectK.value;
