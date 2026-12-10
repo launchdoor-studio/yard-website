@@ -33,7 +33,7 @@ export type Plan = {
   name: string;
   price: number;
   // Activation limit of this plan's license keys; keep in sync with the Dodo product and with
-  // DODO_PRODUCTS in license-server/wrangler.jsonc.
+  // DODO_PRODUCTS in license-server/wrangler.jsonc in the private launchdoor-studio/yard repo.
   macs: number;
   audience: string;
   // Checkout link for this plan. While null, its buy button reads "Coming soon".
