@@ -1,5 +1,5 @@
 /**
- * Derives every static image the site needs from the app icon at ../logo.png,
+ * Derives every static image the site needs from the app icon at ./logo.png (a copy of the one in the Yard app repo),
  * so there is exactly one brand asset to maintain.
  */
 import { mkdir, writeFile } from "node:fs/promises";
@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const source = resolve(root, "..", "logo.png");
+const source = resolve(root, "logo.png");
 const out = resolve(root, "public");
 
 const BG = "#0a0a0a";
