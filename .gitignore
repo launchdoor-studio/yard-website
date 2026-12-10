@@ -11,3 +11,4 @@ public/*
 !public/appcast.xml
 # Bing Webmaster Tools ownership file; keep it or Bing drops the verification.
 !public/BingSiteAuth.xml
+.env*
