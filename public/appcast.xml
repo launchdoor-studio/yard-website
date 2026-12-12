@@ -3,6 +3,34 @@
     <channel>
         <title>Yard</title>
         <item>
+            <title>1.4.0</title>
+            <pubDate>Sat, 12 Dec 2026 14:13:03 +0530</pubDate>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>Yard 1.4.0</h2>
+<p>Copy text from anything on screen, number your steps, and try Yard free for 14 days.</p>
+<ul>
+  <li><strong>Copy text.</strong> Press ⇧⌘2 and drag over anything on screen: its text goes straight to the clipboard, with line breaks, paragraphs, table columns, and code indentation kept. The preview card and the editor have a Copy Text button too. The editor leaves out redacted and cropped-out text. It all happens on your Mac.</li>
+  <li><strong>Numbered steps.</strong> In the editor, choose Steps and click 1, 2, 3 where things happen. Delete one and the rest renumber.</li>
+  <li><strong>More ways to mark up.</strong> Draw lines and ellipses, sketch with a pen, and highlight text like a marker. The text under a highlight stays readable.</li>
+  <li><strong>Capture with a timer.</strong> Pick an area, a window, or a display, then take 3, 5, or 10 seconds to open a menu or show a hover state before the shot. It's in the menu bar under Capture with Timer, and you can give it a shortcut in Settings.</li>
+  <li><strong>Capture the previous area.</strong> Shoot the exact area you captured last again, with nothing to drag. Find it in the menu bar or give it a shortcut in Settings.</li>
+  <li><strong>Labels on every button.</strong> Rest the pointer on any button in the editor to see what it does and its shortcut.</li>
+  <li><strong>A free trial.</strong> New to Yard? It now works fully for 14 days, with no account or card, before it asks for a license.</li>
+  <li>In narrow editor windows, shapes and the hiding tools share a button each, so every tool stays in reach.</li>
+</ul>
+]]></description>
+            <enclosure url="https://downloads.tryyard.app/Yard-1.4.0.dmg" length="3769946" type="application/octet-stream" sparkle:edSignature="te+TLVPfaLsj620ygaB/UxWX3nfwFvGeBWw040XT+PvUeOjkI7KV5BKFcIf5sEkxePr2OBrTK0MKjwY+y8YfBQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://downloads.tryyard.app/Yard8-7.delta" sparkle:deltaFrom="7" length="485314" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="uOSM0+Mrq2LtGc78CQTwjNc+VoLdoB/K1Op43ocWxRNFHrFjXqCfFkx0ARVnOhV7TC61VscrRW9JQej/lJxWCQ=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard8-6.delta" sparkle:deltaFrom="6" length="626086" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="X28Vp9P4BRSNjZdLSoT+HMz1juptsDP2Tdp/lH46ABMckf6L0Mm2atVipSG2HKY8XBNW1gsTWQnRD8xEYL7WAg=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard8-5.delta" sparkle:deltaFrom="5" length="646286" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="ADOxsTsFsTTZNRYs3abaZ+nP8Vx+RQ6N0ed3SvTTdvSDP3gKVNPpUJVvRMkU29jvHTohHAOxmo75HhVRWgK2Aw=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard8-4.delta" sparkle:deltaFrom="4" length="652666" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="pS9cQkZO22kWLwT5B3nEufbBcWstEsRsqFVPgmARhpKWg5VYAcfW8TfPrBsZ9jF+Gfb7o/UIvmnxwU2XLGGaBw=="/>
+                <enclosure url="https://downloads.tryyard.app/Yard8-3.delta" sparkle:deltaFrom="3" length="732034" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="2uq+9Q6v/ZWR9JEJWvcbNPcr3DAhqcVW4rWJuVSFUYwb+lDDVzh4Fi5JMTRYpZRwt9u4rlqlROaKtjZpmtZTCw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.3.0</title>
             <pubDate>Mon, 30 Nov 2026 20:34:12 +0530</pubDate>
             <sparkle:version>7</sparkle:version>
@@ -49,29 +77,6 @@
                 <enclosure url="https://downloads.tryyard.app/Yard6-3.delta" sparkle:deltaFrom="3" length="329630" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="skB0+JenoQ01/wmQWMuNVXiaTSCCOB0kbPfWLq17PEvYZSNnn5gtNVRczW+yEhO+B+jDOLXp4FfisoMYl3dCBA=="/>
                 <enclosure url="https://downloads.tryyard.app/Yard6-2.delta" sparkle:deltaFrom="2" length="331334" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="pciQb/KArdXm8AESzMEi/0t/YT/5x44BZUf4aoD0lD8oefyDaHC3AF3LzbmAqiQ0V09uniLZwwohz+d7ayirDQ=="/>
                 <enclosure url="https://downloads.tryyard.app/Yard6-1.delta" sparkle:deltaFrom="1" length="408666" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="r4zJRyfsQEjNhKGTcIY6TOCw+FZGyCyoSdbGZb9lewmlkuDxvPi+I4uJi2TYnmvam5E8I+ss//bA7QnAADOzAg=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.2.0</title>
-            <pubDate>Thu, 19 Nov 2026 22:12:32 +0530</pubDate>
-            <sparkle:version>5</sparkle:version>
-            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Yard 1.2.0</h2>
-<p>Hide what shouldn't be in a screenshot.</p>
-<ul>
-  <li><strong>Redact.</strong> Drag over a password, an email, or a name to cover it with a solid block. The pixels underneath are replaced when you copy or save, so the original isn't in the image at all.</li>
-  <li><strong>Blur and Pixelate.</strong> Soften or block out part of a capture. They obscure rather than erase, so use Redact for anything secret.</li>
-  <li>Redactions always stay on top of blur and pixelate, and arrows and text you add stay on top of everything.</li>
-  <li><strong>Delete works.</strong> Press Delete, or click the new trash button, to remove the selected arrow, box, text, or redaction.</li>
-</ul>
-]]></description>
-            <enclosure url="https://downloads.tryyard.app/Yard-1.2.0.dmg" length="3357644" type="application/octet-stream" sparkle:edSignature="HGuayhl/lQhRAy6x7Ttem6t0/8KfI+ksqqmENZBLtphpVc/9+V7EWqEpI+uE5sL/fgviSZfOPfHuenJHFc/CBQ=="/>
-            <sparkle:deltas>
-                <enclosure url="https://downloads.tryyard.app/Yard5-4.delta" sparkle:deltaFrom="4" length="159586" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="XPvQcS2KSTE3ShM4UOiY/oS34xCthjJxdJVdrhAW4DHjCtdva+xTK6f2rk1aJTB0+A0Y6dhKEYhdOHA/lKJlBA=="/>
-                <enclosure url="https://downloads.tryyard.app/Yard5-3.delta" sparkle:deltaFrom="3" length="297654" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="tQfFwzh8ll8BgV/Sgryg2fN8LdpgC0gvBVTtC8d2QCTwJNiWfcOFb4eXcN2AMAJtZh/CjBV8/GlO4ME/TAegAw=="/>
-                <enclosure url="https://downloads.tryyard.app/Yard5-2.delta" sparkle:deltaFrom="2" length="298578" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="V9CFehvCwTnoV8icNObzQ6XVIQ8IpAFI0ES8Ycw/w+e/lHgkrEXvq/vRoSEmPk6YovX+HBMfZzOkoSYDOI/RAg=="/>
-                <enclosure url="https://downloads.tryyard.app/Yard5-1.delta" sparkle:deltaFrom="1" length="379210" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="EnpJfQFtekq2gJZ8YzLYPR3AM6rQip3akHYF36uymLnq9ORy6DjdUNn8RnCqsgyRXgKm9dcmRAqCNpT+wI9qDQ=="/>
             </sparkle:deltas>
         </item>
     </channel>
