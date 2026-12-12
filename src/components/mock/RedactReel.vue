@@ -22,8 +22,10 @@ const key: Region = { x: 29.6, y: 38.6, w: 24.4, h: 3.2 };
 const email: Region = { x: 29.6, y: 27.4, w: 15, h: 3.2 };
 const phone: Region = { x: 29.6, y: 33, w: 14.6, h: 3.2 };
 
-// Toolbar buttons: 3.2em wide with .6em gaps from x 5.2; footer buttons are right-aligned.
-const tool = (i: number): P => ({ x: 6.8 + i * 3.8, y: 8.5 });
+// Toolbar buttons: 2.9em wide with .5em gaps from x 5.2, in EditorTool order (Redact is 10,
+// Blur 11, Pixelate 12); footer buttons are right-aligned.
+const tool = (i: number): P => ({ x: 6.65 + i * 3.4, y: 8.5 });
+const REDACT = 10, BLUR = 11, PIXELATE = 12;
 const copyButton: P = { x: 63.8, y: 54.5 };
 const home: P = { x: 44, y: 47 };
 const start = (r: Region): P => ({ x: r.x, y: r.y });
@@ -31,14 +33,14 @@ const end = (r: Region): P => ({ x: r.x + r.w, y: r.y + r.h });
 
 // Pointer path: [start, end, from, to]; it rests where it stopped.
 const moves: [number, number, P, P][] = [
-  [0.6, 1.2, home, tool(4)],
-  [1.4, 1.8, tool(4), start(key)],
+  [0.6, 1.2, home, tool(REDACT)],
+  [1.4, 1.8, tool(REDACT), start(key)],
   [1.9, 2.9, start(key), end(key)],
-  [3.3, 3.9, end(key), tool(6)],
-  [4.1, 4.5, tool(6), start(email)],
+  [3.3, 3.9, end(key), tool(PIXELATE)],
+  [4.1, 4.5, tool(PIXELATE), start(email)],
   [4.6, 5.5, start(email), end(email)],
-  [5.9, 6.4, end(email), tool(5)],
-  [6.6, 7.0, tool(5), start(phone)],
+  [5.9, 6.4, end(email), tool(BLUR)],
+  [6.6, 7.0, tool(BLUR), start(phone)],
   [7.1, 7.9, start(phone), end(phone)],
   [8.3, 9.0, end(phone), copyButton],
   [11.4, 12.2, copyButton, home],
@@ -141,21 +143,31 @@ onBeforeUnmount(() => { observer?.disconnect(); cancelAnimationFrame(frame); });
           <span :class="['rr-btn', { 'is-active': activeTool === 'select' }]"><svg viewBox="0 0 16 16"><path class="solid" d="M4 2.2v10.6l2.6-2.4 1.7 3.9 1.6-.7-1.7-3.8h3.6Z" /></svg></span>
           <span class="rr-btn"><svg viewBox="0 0 16 16"><path d="M4.5 1.5v9.5a.5.5 0 0 0 .5.5h9.5M1.5 4.5H11a.5.5 0 0 1 .5.5v9.5" /></svg></span>
           <span class="rr-btn"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg></span>
+          <span class="rr-btn"><svg viewBox="0 0 16 16"><path d="M3.5 12.5 12.5 3.5" /></svg></span>
           <span class="rr-btn"><svg viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.2" /></svg></span>
+          <span class="rr-btn"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" /></svg></span>
+          <span class="rr-btn"><svg viewBox="0 0 16 16"><path d="M2.2 11.5c1.6-3.4 3.2-6.2 4.3-5.3 1 .8-2.2 4.9-1 5.5 1.2.7 3.3-4.1 4.7-3.6 1.2.4-.6 3.3.6 3.5.9.2 2-1.2 2.6-2" /></svg></span>
+          <span class="rr-btn"><svg viewBox="0 0 16 16"><path d="m9.6 2.4 4 4-5.5 5.5-4-4ZM4.1 7.9 2.6 12.4l1 1 4.5-1.5M2 14.5h6" /></svg></span>
+          <span class="rr-btn"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" /><path d="M6.9 6.1 8.4 5v6" /></svg></span>
+          <span class="rr-btn rr-text">Aa</span>
           <span :class="['rr-btn', { 'is-active': activeTool === 'redact' }]"><svg viewBox="0 0 16 16"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z" /><circle cx="8" cy="8" r="2" /><path d="M2.5 2.5l11 11" /></svg></span>
           <span :class="['rr-btn', { 'is-active': activeTool === 'blur' }]"><svg viewBox="0 0 16 16"><path class="solid" d="M8 1.8V14.5a4.6 4.6 0 0 1-4.6-4.6C3.4 7 8 1.8 8 1.8Z" /><path d="M8 1.8s4.6 5.2 4.6 8.1A4.6 4.6 0 0 1 8 14.5 4.6 4.6 0 0 1 3.4 9.9C3.4 7 8 1.8 8 1.8Z" /></svg></span>
           <span :class="['rr-btn', { 'is-active': activeTool === 'pixelate' }]"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1.5" /><path d="M6 2v12M10 2v12M2 6h12M2 10h12" /></svg></span>
-          <span class="rr-btn rr-text">Aa</span>
+          <span class="rr-divider"></span>
+          <span class="rr-btn"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.6" /><path d="m1.8 11.2 3.6-3.6 3 3 2-2 3.8 3.6" /><circle cx="10.6" cy="5.9" r="1.1" /></svg></span>
           <span class="rr-divider"></span>
           <span :class="['rr-btn', { 'is-disabled': !canUndo }]"><svg viewBox="0 0 16 16"><path d="M5.5 3 2.5 6l3 3M2.5 6h7a4 4 0 0 1 0 8H8" /></svg></span>
           <span class="rr-btn is-disabled"><svg viewBox="0 0 16 16"><path d="m10.5 3 3 3-3 3M13.5 6h-7a4 4 0 0 0 0 8H8" /></svg></span>
           <span :class="['rr-btn', { 'is-disabled': !selection }]"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.2a1 1 0 0 0 1 .8h4.6a1 1 0 0 0 1-.8L12 4M6.8 6.5v5M9.2 6.5v5" /></svg></span>
+          <span class="rr-divider"></span>
+          <span class="rr-btn rr-color"><i></i></span>
         </div>
         <div class="rr-canvas"></div>
         <div class="rr-footer">
           <span class="rr-size">2,480 × 1,440 px</span>
           <span v-if="copied" class="rr-copied"><svg viewBox="0 0 16 16"><circle class="solid" cx="8" cy="8" r="6.5" /><path d="m5.2 8.2 1.9 1.9 3.8-4" /></svg>Copied</span>
           <span class="rr-push rr-done">Done</span>
+          <span class="rr-push rr-copy-text"><svg viewBox="0 0 16 16"><path d="M5 2H3.5A1.5 1.5 0 0 0 2 3.5V5M11 2h1.5A1.5 1.5 0 0 1 14 3.5V5M5 14H3.5A1.5 1.5 0 0 1 2 12.5V11M11 14h1.5a1.5 1.5 0 0 0 1.5-1.5V11M5.5 6h5M8 6v4.5" /></svg>Copy Text</span>
           <span class="rr-push rr-copy" :class="{ 'is-pressed': t >= 9.1 && t < 9.25 }"><svg viewBox="0 0 16 16"><rect x="5.5" y="5" width="7.5" height="9" rx="1.4" /><path d="M10.5 5V3.4A1.4 1.4 0 0 0 9.1 2H4.4A1.4 1.4 0 0 0 3 3.4v6.2A1.4 1.4 0 0 0 4.4 11h1.1" /></svg>Copy</span>
           <span class="rr-push rr-save"><svg viewBox="0 0 16 16"><path d="M5.5 5.5H4A1.5 1.5 0 0 0 2.5 7v5.5A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 12 5.5h-1.5M8 1.5v8m0 0-2.5-2.5M8 9.5 10.5 7" /></svg>Save…</span>
         </div>

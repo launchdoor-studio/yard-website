@@ -88,13 +88,20 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .stage-desktop { padding: clamp(28px,6vw,72px) clamp(14px,5vw,64px); border-radius: 22px; background: #3a2420 url(./assets/mock/wallpaper.jpg) center / cover; box-shadow: 0 35px 70px -35px rgba(0,0,0,.5); }
 .mock-editor { overflow: hidden; border-radius: 11px; background: #fbfbfb; box-shadow: 0 0 0 .5px rgba(0,0,0,.35),0 30px 70px -20px rgba(0,0,0,.6); }
 .me-titlebar { height: 34px; display: flex; align-items: center; gap: 18px; padding: 0 13px; font-size: 13px; font-weight: 600; color: #3d3d3f; }
-.me-toolbar { display: flex; align-items: center; gap: 6px; padding: 7px 12px 9px; border-bottom: 1px solid #e3e3e3; }
+.me-toolbar { display: flex; align-items: center; gap: 6px; padding: 7px 12px 9px; border-bottom: 1px solid #e3e3e3; container-type: inline-size; overflow: hidden; }
 .me-btn { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 28px; border-radius: 6px; background: rgba(0,0,0,.055); color: #3d3d3f; }.me-btn svg { width: 15px; height: 15px; }.me-btn .solid { fill: currentColor; stroke: none; }
 .me-btn.is-active { background: rgba(10,122,255,.1); color: var(--mac-blue); }.me-btn.is-disabled { background: rgba(0,0,0,.03); color: #c4c4c6; }.me-text { font-size: 13px; font-weight: 500; }
 .me-divider { flex: 0 0 auto; width: 1px; height: 24px; margin: 0 4px; background: #dcdcdc; }
-.me-colors { display: flex; gap: 7px; }.me-colors i { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }.me-colors i.is-selected { box-shadow: 0 0 0 2px rgba(0,0,0,.8); }
+.me-color i { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0,0,0,.8); }
+.me-weight { flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 28px; color: #3d3d3f; }.me-weight svg { width: 16px; height: 16px; stroke-linecap: butt; }
 .me-popup { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 92px; height: 24px; margin-left: 6px; padding: 0 6px 0 9px; border-radius: 6px; background: rgba(0,0,0,.055); font-size: 13px; }.me-popup svg { width: 9px; height: 13px; stroke-width: 1.6; }
 .me-hint { margin-left: auto; padding-left: 10px; white-space: nowrap; color: #8a8a8e; font-size: 11px; }
+/* Like the app's toolbar, the hint only shows when the whole row fits. */
+@container (max-width: 1080px) { .me-hint { display: none; } }
+/* Narrower, like the app: shapes and the hiding tools fold into one button each, the width menu goes. */
+@container (max-width: 760px) { .me-btn.me-folds, .me-weight { display: none; } }
+@container (max-width: 520px) { .me-divider, .me-btn.is-disabled { display: none; } }
+@container (max-width: 360px) { .me-toolbar .me-btn { width: 25px; } }
 .me-body { display: flex; aspect-ratio: 1040 / 600; }
 .me-canvas { flex: 1; min-width: 0; display: grid; place-items: center; padding: 24px; background: #f4f4f4; container-type: size; }
 .me-frame { box-sizing: border-box; }
@@ -150,14 +157,13 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .capture-hint { margin: 16px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 
 @media (max-width: 900px) {
-  .me-hint, .me-colors, .me-colors + .me-popup { display: none; }
   .preview-section { grid-template-columns: 1fr; gap: 50px; }
   .preview-stage { min-height: 340px; justify-content: center; }
 }
 @media (max-width: 620px) {
   .me-titlebar { height: 28px; font-size: 11px; }.me-lights i { width: 9px; height: 9px; }.me-lights { gap: 6px; }
-  .me-toolbar { gap: 4px; padding: 5px 8px 7px; }.me-btn { width: 27px; height: 23px; }.me-btn svg { width: 12px; height: 12px; }.me-text { font-size: 11px; }
-  .me-divider, .me-btn.is-disabled { display: none; }
+  .me-toolbar { gap: 3px; padding: 5px 8px 7px; }.me-btn { width: 27px; height: 23px; }.me-btn svg { width: 12px; height: 12px; }.me-text { font-size: 11px; }
+  .me-copy-text { display: none; }
   .me-canvas { padding: 14px; }
   .me-panel { display: none; }
   .me-footer { gap: 6px; padding: 7px 9px; font-size: 11px; }.me-size { font-size: 9px; }.me-push { height: 21px; padding: 0 7px; }
@@ -291,8 +297,8 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .rr-stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; font-size: 1.25cqw; border-radius: 22px; background: #3a2420 url(./assets/mock/wallpaper.jpg) 30% 40% / cover; box-shadow: 0 35px 70px -35px rgba(0,0,0,.5); --mac-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; --mac-blue: #0a7aff; font-family: var(--mac-font); color: #1d1d1f; letter-spacing: 0; }
 .rr-window { position: absolute; left: 4em; top: 3.5em; width: 72em; height: 53em; display: flex; flex-direction: column; overflow: hidden; border-radius: 1.1em; background: #fbfbfb; box-shadow: 0 0 0 .05em rgba(0,0,0,.35), 0 2.4em 5em -1.6em rgba(0,0,0,.6); }
 .rr-titlebar { flex: none; height: 3em; display: flex; align-items: center; gap: 1.6em; padding: 0 1.2em; font-size: 1em; font-weight: 600; color: #3d3d3f; }.rr-titlebar .me-lights { gap: .7em; }.rr-titlebar .me-lights i { width: 1.1em; height: 1.1em; }
-.rr-toolbar { flex: none; height: 4em; display: flex; align-items: center; gap: .6em; padding: 0 1.2em; border-bottom: .08em solid #e3e3e3; }
-.rr-btn { flex: none; display: grid; place-items: center; width: 3.2em; height: 2.6em; border-radius: .55em; background: rgba(0,0,0,.055); color: #3d3d3f; }.rr-btn svg { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }.rr-btn .solid { fill: currentColor; stroke: none; }
+.rr-toolbar { flex: none; height: 4em; display: flex; align-items: center; gap: .5em; padding: 0 1.2em; border-bottom: .08em solid #e3e3e3; }
+.rr-btn { flex: none; display: grid; place-items: center; width: 2.9em; height: 2.6em; border-radius: .55em; background: rgba(0,0,0,.055); color: #3d3d3f; }.rr-btn svg { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }.rr-btn .solid { fill: currentColor; stroke: none; }
 .rr-btn.is-active { background: rgba(10,122,255,.12); color: var(--mac-blue); }.rr-btn.is-disabled { background: rgba(0,0,0,.03); color: #c4c4c6; }.rr-text { font-size: 1em; font-weight: 500; }
 .rr-divider { flex: none; width: .08em; height: 2.2em; margin: 0 .3em; background: #dcdcdc; }
 .rr-canvas { flex: 1; background: #f4f4f4; }
@@ -300,7 +306,7 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .rr-size { flex: 1; color: #8a8a8e; font-size: 1em; font-variant-numeric: tabular-nums; }
 .rr-copied { display: inline-flex; align-items: center; gap: .4em; color: #1f9d3f; font-size: 1.1em; font-weight: 600; }.rr-copied svg { width: 1.2em; height: 1.2em; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }.rr-copied .solid { fill: #28a745; stroke: none; }
 .rr-push { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .5em; height: 2.3em; border-radius: .55em; background: #fff; box-shadow: 0 0 0 .05em rgba(0,0,0,.18), 0 .08em .08em rgba(0,0,0,.06); font-size: 1em; }.rr-push svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.rr-done { width: 5em; }.rr-copy { width: 6.4em; }.rr-save { width: 7em; background: var(--mac-blue); color: #fff; box-shadow: 0 .08em .08em rgba(0,0,0,.12); }
+.rr-done { width: 5em; }.rr-copy-text { width: 9.2em; }.rr-color i { width: 1.45em; height: 1.45em; border-radius: 50%; background: #f22e29; box-shadow: 0 0 0 .18em rgba(0,0,0,.8); }.rr-copy { width: 6.4em; }.rr-save { width: 7em; background: var(--mac-blue); color: #fff; box-shadow: 0 .08em .08em rgba(0,0,0,.12); }
 .rr-copy.is-pressed { background: #e8e8ea; }
 .rr-capture { position: absolute; left: 8.6em; top: 13em; width: 62.8em; height: 37em; overflow: hidden; background: #fff; box-shadow: 0 .4em 1.2em rgba(0,0,0,.22); }
 .rr-page-head { display: flex; align-items: center; gap: 1.2em; padding: 2em 3em 0; }.rr-page-head b { display: block; font-size: 1.8em; letter-spacing: -.02em; }.rr-page-head div > span { color: #8a8a8e; font-size: 1.1em; }
