@@ -326,3 +326,36 @@ svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: 
 .legal-table-head { color: var(--muted); font-size: 13px; background: var(--surface-soft); }
 @media (max-width: 560px) { .legal-table > div { gap: 8px; padding: 10px 12px; font-size: 13px; }.legal-table-head { font-size: 12px !important; } }
 .pricing-heading p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; white-space: nowrap; }
+
+/* Copy Text reel (TextReel.vue). Stage geometry in em, 80 × 60. */
+.text-reel { margin: 0; container-type: inline-size; }
+.tr-stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; font-size: 1.25cqw; border-radius: 22px; background: #3a2420 url(./assets/mock/wallpaper.jpg) 50% 30% / cover; box-shadow: 0 35px 70px -35px rgba(0,0,0,.5); --mac-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; font-family: var(--mac-font); color: #1d1d1f; letter-spacing: 0; }
+.tr-stage .me-lights { gap: .7em; }.tr-stage .me-lights i { width: 1.1em; height: 1.1em; }
+.tr-terminal { position: absolute; left: 4em; top: 4em; width: 56em; height: 36em; overflow: hidden; border-radius: 1.1em; background: #1e1e22; box-shadow: 0 0 0 .05em rgba(0,0,0,.5), 0 2.4em 5em -1.6em rgba(0,0,0,.6); }
+.tr-term-bar { height: 3em; display: grid; grid-template-columns: auto 1fr; align-items: center; padding: 0 1.2em; background: #2b2b30; color: #b7b7bd; font-size: 1em; font-weight: 600; }.tr-term-bar > span:last-child { text-align: center; margin-right: 4.5em; }
+.tr-term-body { display: flex; flex-direction: column; padding: 2em 2.4em; line-height: 2.4em; color: #e8e8ea; }
+.tr-term-body span { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.15em; font-weight: 500; white-space: pre; }
+.tr-term-body .tr-prompt { color: #8fd18f; }.tr-term-body .tr-fail { color: #ff6b6b; }.tr-term-body .tr-dim { color: #a9a9b0; }
+.tr-issue { position: absolute; left: 24em; top: 26em; width: 52em; height: 31em; overflow: hidden; border-radius: 1.1em; background: #fbfbfb; box-shadow: 0 0 0 .05em rgba(0,0,0,.35), 0 2.4em 5em -1.6em rgba(0,0,0,.6); transform-origin: 50% 100%; }
+.tr-issue-bar { height: 3em; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.2em; padding: 0 1.2em; border-bottom: .08em solid #e3e3e3; background: #f2f2f4; }
+.tr-url { justify-self: center; margin-right: 4.5em; padding: .3em 1.4em; border-radius: .5em; background: #fff; color: #6e6e73; font-size: 1em; }
+.tr-issue-body { display: flex; flex-direction: column; padding: 1.8em 2.6em; }
+.tr-issue-title { font-size: 1.7em; letter-spacing: -.02em; }
+.tr-label { margin: 1.2em 0 .5em; color: #6e6e73; font-size: 1.05em; font-weight: 600; }
+.tr-input { padding: .7em 1em; border-radius: .6em; background: #fff; box-shadow: 0 0 0 .08em #d6d6da; font-size: 1.2em; }
+.tr-area { display: flex; flex-direction: column; height: 7.6em; padding: .8em 1em; font-size: 1em; transition: box-shadow .15s; }
+.tr-area.is-focused { box-shadow: 0 0 0 .2em rgba(10,122,255,.35), 0 0 0 .08em #0a7aff; }
+.tr-area span { font: 500 1.1em/1.75 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; }
+.tr-area .tr-placeholder { font-family: var(--mac-font); color: #a1a1a6; }
+.tr-caret { display: inline-block; width: .08em; height: 1.1em; margin-left: .1em; vertical-align: -.15em; background: #1d1d1f; animation: tr-blink 1s steps(1) infinite; }
+@keyframes tr-blink { 50% { opacity: 0; } }
+.tr-overlay { position: absolute; inset: 0; z-index: 1; }
+.tr-dim-all { position: absolute; inset: 0; background: rgba(0,0,0,.42); }
+.tr-selection { position: absolute; box-shadow: 0 0 0 .12em #fff, 0 0 0 999em rgba(0,0,0,.42); }
+.tr-hint { position: absolute; left: 50%; top: 42em; transform: translateX(-50%); white-space: nowrap; padding: .35em .9em; border-radius: .5em; background: rgba(0,0,0,.78); color: #fff; font-size: 1.05em; font-weight: 500; }
+.tr-toast { position: absolute; left: 50%; bottom: 3.4em; z-index: 2; display: flex; align-items: center; gap: .55em; padding: .75em 1.4em; border-radius: 99em; background: rgba(246,246,248,.88); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 0 0 .05em rgba(0,0,0,.18), 0 .8em 2em rgba(0,0,0,.3); font-size: 1.3em; font-weight: 500; white-space: nowrap; }
+.tr-toast svg { width: 1.2em; height: 1.2em; }.tr-toast circle { fill: #1d1d1f; }.tr-toast path { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tr-keys { z-index: 3; }
+.tr-pointer { z-index: 4; transform-origin: 10% 7%; transition: transform .08s; }.tr-pointer.is-pressed { transform: scale(.88); }
+.tr-crosshair { position: absolute; z-index: 4; width: 2.6em; height: 2.6em; margin: -1.3em 0 0 -1.3em; fill: none; stroke: #fff; stroke-width: 1.6; filter: drop-shadow(0 0 .08em #000) drop-shadow(0 0 .08em #000); pointer-events: none; }
+.text-section { padding-top: 0; }

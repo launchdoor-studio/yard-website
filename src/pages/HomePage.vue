@@ -10,6 +10,7 @@ import CaptureDemo from "../components/mock/CaptureDemo.vue";
 import EditorMock from "../components/mock/EditorMock.vue";
 import StackReel from "../components/mock/StackReel.vue";
 import RedactReel from "../components/mock/RedactReel.vue";
+import TextReel from "../components/mock/TextReel.vue";
 import PreviewMock from "../components/mock/PreviewMock.vue";
 import stackPhotoA from "../assets/mock/photo-5.jpg";
 import stackPhotoB from "../assets/mock/photo-3.jpg";
@@ -120,6 +121,11 @@ const roadmap: string[] = [];
   <section class="section page-width preview-section redact-section" data-section="redact">
     <div class="capture-copy"><p class="eyebrow">Hide what's private</p><h2>Redacted means<br />actually gone.</h2><p>Drag over an API key, an email, or a password and Yard covers it with a solid block. When you copy or save, the pixels underneath are replaced, so what was there isn't in the image at all. Blur and pixelate are there too, for anything that only needs softening. They obscure rather than erase, and Yard tells you so.</p></div>
     <RedactReel />
+  </section>
+
+  <section class="section page-width preview-section text-section" data-section="copy-text">
+    <TextReel />
+    <div class="capture-copy"><p class="eyebrow">Copy the text</p><h2>Screenshots you<br />can copy from.</h2><p>Press ⇧⌘2 and drag over an error, a table, or a slide. The words go straight to your clipboard, with line breaks, paragraphs, table columns, and code indentation kept. Yard reads them on your Mac with Apple's own text recognition, so nothing is uploaded.</p></div>
   </section>
 
   <section id="privacy" class="section page-width" data-section="privacy">
