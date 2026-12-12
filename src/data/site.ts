@@ -1,5 +1,5 @@
 /** The newest feature, linked from the hero badge. Update it with each release that adds something worth showing. */
-export const highlight: { text: string; href: string } | null = { text: "Backgrounds, padding, and shadows are here", href: "/changelog#v1.3.0" };
+export const highlight: { text: string; href: string } | null = { text: "Copy text from any screenshot, and numbered steps", href: "/changelog#v1.4.0" };
 
 export const site = {
   name: "Yard",
@@ -19,7 +19,7 @@ export const site = {
  * links to a missing file.
  */
 export const release = {
-  version: "1.3.0",
+  version: "1.4.0",
   available: true,
   get downloadUrl() { return `https://downloads.tryyard.app/Yard-${this.version}.dmg`; },
   requirements: "macOS 14 or later, on Apple silicon and Intel",
@@ -48,6 +48,8 @@ const dodoCheckout = (productId: string) =>
 export const purchase = {
   currency: "USD",
   refundDays: 14,
+  // Yard works fully for this many days before it asks for a license (trialLength in LicenseManager.swift).
+  trialDays: 14,
   // The upgrade policy (/upgrades), also stated in the terms, FAQ, and pricing. Purchases made within
   // this many months before a new major version is released get it free; earlier ones get the discount.
   freeUpgradeMonths: 12,

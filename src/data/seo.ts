@@ -99,12 +99,15 @@ export const featureList = [
   "Floating preview card in a corner of the screen: copy, save, drag into another app, edit, or delete",
   "Several captures stack as separate cards, up to five; swipe a card away with two fingers",
   "Recent Captures (⌥⇧⌘H): browse the last day's captures as large previews and bring any of them back, or restore the last one from the menu bar",
-  "Editor with crop, arrows, boxes, and text",
+  "Copy text: ⇧⌘2 copies the text in any area of the screen to the clipboard, keeping line breaks, paragraphs, table columns, and code indentation; also a Copy Text button on the preview card and in the editor. Recognition runs on the Mac with Apple's Vision framework",
+  "Editor with crop, arrows, lines, boxes, ellipses, a pen, a highlighter, numbered steps, and text",
   "Secure redaction: solid covers that replace the pixels underneath in the exported image, so the original content is not in the file",
   "Blur and pixelate for obscuring parts of a capture (they obscure rather than erase; redaction is the secure option)",
   "Backgrounds behind a capture: a plain color, a gradient, the desktop wallpaper, or a picked image (optionally blurred), with padding, rounded corners, a shadow, and 16:9, 1:1, 4:5, or 9:16 sizes that add space but never crop",
   "Remembers the last background and can apply it to quick copies and saves without opening the editor",
   "Window captures keep their rounded corners, with or without the macOS shadow",
+  "Capture with a timer: 3, 5, or 10 seconds after picking an area, window, or display",
+  "Capture the previous area again with one shortcut or menu item",
   "Per-shortcut action: open the preview, copy to the clipboard, or save automatically",
   "PNG or JPEG at full Retina resolution",
   "No account, no cloud uploads, works offline",
@@ -180,7 +183,7 @@ export function llmsTxt(): string {
 - Website: ${site.url}
 - Platform: ${release.requirements}
 - Current version: ${release.version}${latest?.date ? ` (released ${latest.date})` : ""}
-- Download: ${release.downloadUrl} (free download; capturing needs a license key)
+- Download: ${release.downloadUrl} (free download; every feature works for ${purchase.trialDays} days, then capturing needs a license key)
 - Price: ${personal.name} $${personal.price} one-time for up to ${personal.macs} Macs; ${team.name} $${team.price} one-time for up to ${team.macs} Macs. All 1.x updates are free. A new major version is free if bought within ${purchase.freeUpgradeMonths} months before its release; otherwise ${purchase.upgradeDiscount}% off (${url("/upgrades")}).
 - Refunds: ${purchase.refundDays}-day money-back guarantee
 - Privacy: screenshots stay on your Mac; no account, no analytics in the app, works offline

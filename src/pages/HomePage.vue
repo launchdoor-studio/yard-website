@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { highlight, release } from "../data/site";
+import { highlight, purchase, release } from "../data/site";
 import PricingSection from "../components/PricingSection.vue";
 import { track, trackDownload } from "../lib/analytics";
 import { useSectionTracking } from "../lib/useSectionTracking";
@@ -40,8 +40,9 @@ const features = [
   { icon: "capture", title: "Capture in an instant", body: "Grab an area, a window with its rounded corners, one display, or all of them, from a shortcut or the menu bar." },
   { icon: "preview", title: "Keep your flow", body: "Each capture waits as a card in the corner. Copy, drag, save, or edit it without breaking focus." },
   { icon: "history", title: "Never lose one", body: "Swiped one away too soon? Press ⌥⇧⌘H to see the last day's captures and bring any of them back." },
-  { icon: "edit", title: "Say what matters", body: "Crop, add arrows, boxes, and text, and redact, blur, or pixelate anything private." },
-  { icon: "frame", title: "Ready to share", body: "Put a color, gradient, your wallpaper, or a photo behind a capture, with padding, rounded corners, and a shadow. Sized for posts.", isNew: true },
+  { icon: "edit", title: "Say what matters", body: "Arrows, shapes, a pen, a highlighter, and numbered steps. Redact, blur, or pixelate anything private.", isNew: true },
+  { icon: "text", title: "Copy the text", body: "Press ⇧⌘2 and drag over anything on screen. Its text lands on your clipboard, line breaks and all, read on your Mac.", isNew: true },
+  { icon: "frame", title: "Ready to share", body: "Put a color, gradient, your wallpaper, or a photo behind a capture, with padding, rounded corners, and a shadow. Sized for posts." },
 ];
 
 const roadmap: string[] = [];
@@ -61,7 +62,7 @@ const roadmap: string[] = [];
         <a v-else class="button button-primary" href="#features">See what's inside<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg></a>
         <span class="one-time-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 3.7-2.5 6.7-6 8.3-3.5-1.6-6-4.6-6-8.3V5l6-2.5Z" /><path d="m7.5 10 1.6 1.6 3.6-3.7" /></svg>Buy once. Own forever.</span>
       </div>
-      <p v-if="release.available" class="download-note reveal reveal-4">Version {{ release.version }} for {{ release.requirements }}. <RouterLink to="/changelog">What's new</RouterLink></p>
+      <p v-if="release.available" class="download-note reveal reveal-4">Free for {{ purchase.trialDays }} days. Version {{ release.version }} for {{ release.requirements }}. <RouterLink to="/changelog">What's new</RouterLink></p>
     </div>
 
     <div class="product-stage page-width reveal reveal-5">
@@ -91,6 +92,7 @@ const roadmap: string[] = [];
           <svg v-else-if="feature.icon === 'preview'" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="3" /><path d="m7 15 3-3 2.5 2.5L15 12l3 3M8 8.5h.01" /></svg>
           <svg v-else-if="feature.icon === 'history'" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8" /><path d="M12 7.5V12l3 2" /></svg>
           <svg v-else-if="feature.icon === 'frame'" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="3" /><rect x="7" y="8" width="10" height="8" rx="1.5" /></svg>
+          <svg v-else-if="feature.icon === 'text'" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /><path d="M8 9h8M12 9v7" /></svg>
           <svg v-else-if="feature.icon === 'edit'" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 18.2 5.3a2 2 0 0 1 2.8 2.8L6.8 22.3 3.5 23l.5-3.5Z" /><path d="m15.5 8 2.8 2.8" /></svg>
           <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3ZM5.5 13l.8 2.7 2.7.8-2.7.8-.8 2.7-.8-2.7-2.7-.8 2.7-.8.8-2.7ZM18 14l.7 2.3 2.3.7-2.3.7L18 20l-.7-2.3L15 17l2.3-.7L18 14Z" /></svg>
         </div><h3>{{ feature.title }}<span v-if="feature.isNew" class="feature-new">New</span></h3><p>{{ feature.body }}</p>

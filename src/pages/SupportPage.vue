@@ -53,11 +53,24 @@ const supportEmail = "hello@maskedsyntax.com";
       </div>
     </div>
 
+    <h2 id="copy-text" class="support-section-title">Copy Text misses lines</h2>
+    <div class="support-card">
+      <div class="support-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h8" /></svg></div>
+      <div>
+        <ul class="support-list support-checks">
+          <li><strong>The first time takes longer.</strong> macOS prepares its text recognition the first time Yard runs, which can take a minute or two in the background. Copy Text works best once that's done.</li>
+          <li><strong>Lines are missing, or you see an error mentioning CRImageReaderError.</strong> macOS occasionally keeps a faulty copy of its text recognition. Quit Yard, then in Finder choose Go, Go to Folder, enter <code>~/Library/Caches/com.maskedsyntax.yard</code>, and move the <code>com.apple.e5rt.e5bundlecache</code> folder to the Trash. Reopen Yard and give it a couple of minutes before copying text again.</li>
+        </ul>
+        <p>Still missing text? Email <a :href="`mailto:${supportEmail}`">{{ supportEmail }}</a> with a screenshot of what you tried to copy.</p>
+      </div>
+    </div>
+
     <h2 id="license" class="support-section-title">License keys</h2>
     <div class="support-card">
       <div class="support-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="m11 12 8-8m-3 3 2 2m-4 0 1.5 1.5" /></svg></div>
       <div>
         <ul class="support-list support-checks">
+          <li><strong>Free trial.</strong> Yard works fully for {{ purchase.trialDays }} days from the first time you open it. The menu bar shows how many days are left. After that, captures open the License window until you activate a key.</li>
           <li><strong>Activate Yard.</strong> Open Yard's Settings, choose License, and paste the key from your purchase email.</li>
           <li><strong>Lost your key?</strong> Check your spam folder for the email from Dodo Payments, our checkout provider, or sign in to your <a :href="purchase.ordersUrl" rel="noopener">order history</a> with the email you bought with to see your key and invoice.</li>
           <li><strong>Moving to a new Mac?</strong> In Settings, License, click Deactivate This Mac on the old one first, then activate on the new one. Personal works on {{ personalPlan.macs }} Macs at a time and Team on {{ teamPlan.macs }}.</li>

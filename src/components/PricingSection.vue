@@ -18,6 +18,8 @@ const studentPrice = (personalPlan.price * (100 - purchase.studentDiscount)) / 1
 const comparison = [
   { feature: "Area, window, and display capture", yard: true, mac: true },
   { feature: "Crop, arrows, boxes, and text", yard: true, mac: true },
+  { feature: "Copy the text in a screenshot", yard: "Its own shortcut", mac: "Live Text, in Preview or Photos" },
+  { feature: "Numbered steps", yard: true, mac: "No" },
   { feature: "Every display in one image", yard: true, mac: "One file per display" },
   { feature: "Different action for each shortcut", yard: "Preview, copy, or save", mac: "One save location; hold ⌃ to copy" },
   { feature: "Preview stays on screen", yard: "5, 10, 30 s, or until closed", mac: "A few seconds" },
@@ -44,7 +46,7 @@ const comparison = [
     </div>
 
     <div class="pricing-assurance">
-      <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 3.7-2.5 6.7-6 8.3-3.5-1.6-6-4.6-6-8.3V5l6-2.5Z" /><path d="m7.5 10 1.6 1.6 3.6-3.7" /></svg>{{ purchase.refundDays }}-day money-back guarantee</span>
+      <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 3.7-2.5 6.7-6 8.3-3.5-1.6-6-4.6-6-8.3V5l6-2.5Z" /><path d="m7.5 10 1.6 1.6 3.6-3.7" /></svg>{{ purchase.trialDays }}-day free trial, then a {{ purchase.refundDays }}-day money-back guarantee</span>
       <small>Prices in {{ purchase.currency }}. Taxes may apply. Requires macOS 14 or later. Secure checkout by Dodo Payments.</small>
     </div>
 
